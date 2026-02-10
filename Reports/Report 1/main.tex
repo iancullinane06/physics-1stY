@@ -1,0 +1,184 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{makecell}
+\usepackage{booktabs}
+\setlength{\headheight}{14.49998pt}
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{references.bib}
+\sisetup{separate-uncertainty=true}
+\usepackage[T1]{fontenc}
+
+\title{Determination of the Density of a Brass Cylinder and Verification of Archimedes' Principle}
+\author{Ian Cullinane - \textit{---------} \quad Lab partner: Dylan Murray}
+\date{\today}
+
+\geometry{top=.9in, bottom=1.3in, left=.9in, right=.9in}
+\setlength{\headheight}{15pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Lab Report 1}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Aim}
+To determine the density of a brass (copper–zinc alloy) hollow cylinder by direct measurement of its mass and dimensions, and to verify Archimedes’ principle by measuring the apparent weight loss when the cylinder is immersed in water.
+
+\section{Theory}
+\subsection{Density}
+The density of a body is defined as:
+\[
+\rho = \frac{m}{V},
+\]
+where $m$ is the mass and $V$ the volume.
+
+For a hollow cylinder:
+\[
+V = \pi (r_o^2 - r_i^2)L,
+\]
+where $r_o$ is the outer radius, $r_i$ the inner radius, and $L$ the length of the cylinder.
+
+\subsection{Archimedes’ Principle}
+Archimedes’ principle states that a body immersed in a fluid experiences an upward buoyant force equal to the weight of the displaced fluid:
+\[
+F_b = \rho_\text{fluid} V g.
+\]
+Thus, the apparent loss in weight of the cylinder when submerged should equal the weight of the displaced water \parencite{Bri25}.
+
+\section{Apparatus}
+\begin{itemize}
+    \item Brass hollow cylinder
+    \item Digital calipers (resolution: 0.01 mm)
+    \item Mass balance (resolution: 0.01 g)
+    \item Beaker of water
+    \item Retort stand with clamp
+    \item Thin string (to minimise additional displacement)
+\end{itemize}
+
+\section{Procedure}
+\begin{enumerate}
+    \item \textbf{Temperature measurement:} A digital thermometer was submerged in the water to determine its temperature, which was then used to calculate the density of water.
+    
+    \item \textbf{Mass measurement:} The brass cylinder was weighed on a digital mass balance. Measurements were repeated at several points and with different balances to ensure consistency.
+    
+    \item \textbf{Dimensional measurement:}  
+    Using digital calipers, the outer diameter, inner diameter, and length of the cylinder were measured at five evenly spaced points. Mean values and uncertainties were calculated using two standard deviations.
+    
+    \item \textbf{Volume determination:}  
+    The mean dimensions were substituted into the formula for the volume of a hollow cylinder. This volume was then used to calculate density.
+    
+    \item \textbf{Apparent weight in water:}  
+    The cylinder was suspended from a retort stand and fully immersed in water without touching the beaker walls. The apparent weight loss was recorded.
+    
+    \item \textbf{Verification of Archimedes’ principle:}  
+    The measured buoyant force was compared with the theoretical force from the displaced water volume.
+\end{enumerate}
+
+\textbf{Precautions:}  
+(i) Ensured the cylinder did not touch the walls or base of the beaker.  
+(ii) Reduced dimensional measurement errors by averaging multiple readings.  
+(iii) Used a thin string to minimise additional volume displacement.  
+
+\newpage
+
+\section{Observations}
+\begin{table}[!ht]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & Mass (g) & Outer radius ($r_o$) (mm) & Inner radius ($r_i$) (mm) & Length ($L$) (mm) \\
+\hline
+1 & 167.8 & 19.04 & 12.53 & 30.98 \\
+2 & 167.8 & 19.03 & 12.50 & 30.93 \\
+3 & 167.9 & 19.03 & 12.51 & 30.87 \\
+4 & 167.7 & 19.04 & 12.50 & 30.80 \\
+5 & 167.8 & 19.06 & 12.49 & 30.94 \\
+Mean & 167.76 & 19.037 & 12.504 & 30.904 \\
+2$\sigma$ & 0.23 & 0.023 & 0.034 & 0.14 \\
+\hline
+\end{tabular}
+\caption{Measurements of the brass cylinder.}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{cc}\toprule
+Mass ($m$) & \SI{167.76 \pm 0.23}{\gram} \\
+Outer radius ($r_o$) & \SI{19.037 \pm 0.023}{\milli\meter} \\
+Inner radius ($r_i$) & \SI{12.504 \pm 0.034}{\milli\meter} \\
+Length ($L$) & \SI{30.904 \pm 0.140}{\milli\meter} \\ \bottomrule
+\end{tabular}
+\caption{Mean dimensions and mass of the brass cylinder.}
+\end{table}
+
+\section{Calculations}
+\subsection{Volume of the cylinder}
+\[
+V = \pi(r_o^2-r_i^2)L
+\]
+
+\[
+V_{min} = \pi(r_{o(min)}^2-r_{i(max)}^2)L_{min} = \SI{1.984e-5}{\meter\cubed}
+\]
+\[
+V_{max} = \pi(r_{o(max)}^2-r_{i(min)}^2)L_{max} = \SI{2.017e-5}{\meter\cubed}
+\]
+
+\subsection{Density of brass}
+\[
+\rho_{min} = \frac{M_{min}}{V_{max}} = \SI{8304}{\kilogram\per\meter\cubed}
+\]
+\[
+\rho_{max} = \frac{M_{max}}{V_{min}} = \SI{8468}{\kilogram\per\meter\cubed}
+\]
+
+Final value:
+\[
+\rho = \SI{8386 \pm 82}{\kilogram\per\meter\cubed}
+\]
+
+\subsection{Verification of Archimedes' principle}
+Measured Buoyant Force: \[ F_{actual} = \SI{.0001997}{N} = \SI{1.997e4}{N} \]
+Theoretical buoyant force\[ F_{max} = \rho_{water} V_{max}g = (\SI{.9982}{\kilogram\per\meter\cubed})(\SI{2.017e-5}{\meter\cubed})(\SI{9.8}{\meter\per\second\squared}) \]
+\[ F_{min} = \rho_{water} V_{min}g = (\SI{.9982}{\kilogram\per\meter\cubed})(\SI{1.984e-5}{\meter\cubed})(\SI{9.8}{\meter\per\second\squared}) \]
+\[ F_{theoretical} = \SI{.0001957}{N} = \SI{1.957 \pm .00239 e-4}{N} \]
+Comparison:
+\[
+F_{measured} = \SI{1.997e4}{N} \quad  F_{theoretical} = \SI{1.957 \pm .00239 e-4}{N}
+\]
+
+Agreement within $2\%$.
+
+\section{Results}
+\begin{itemize}
+    \item Density of brass: $\rho = \SI{8386 \pm 82}{\kilogram\per\meter\cubed}$, consistent with accepted values (\SI{8400}{-}\SI{8700}{\kilogram\per\meter\cubed}).
+    \item Archimedes’ principle was verified within 2\% experimental error.
+\end{itemize}
+
+\section{Error Analysis}
+\begin{itemize}
+    \item \textbf{Instrumental uncertainty:} The finite resolution of the balance (0.01 g) and calipers (0.01 mm) contributed to random error in mass and dimension readings.
+    \item \textbf{Dimensional irregularities:} The cylinder may not have been perfectly machined, introducing small systematic errors in radius and length measurements.
+    \item \textbf{Water density variation:} The water density was assumed constant at the measured temperature, but small temperature fluctuations could alter its value.
+    \item \textbf{Suspension method:} The string displaced a small but non-negligible volume of water, affecting buoyancy calculations.
+    \item \textbf{Human error:} Reading fluctuations and alignment of calipers could have caused additional random error.
+\end{itemize}
+
+\section{Conclusion}
+The density of the brass cylinder was found to be $\SI{8386 \pm 82}{\kilogram\per\meter\cubed}$, which lies within the accepted range for brass. The experimental verification of Archimedes’ principle was successful, with measured and theoretical buoyant forces agreeing within 2\%. Discrepancies are attributable to measurement uncertainties and machining imperfections. Overall, the experiment confirms the validity of Archimedes’ principle within experimental limits. \parencite{Mat25}
+
+\section{References}
+\printbibliography
+
+\end{document}

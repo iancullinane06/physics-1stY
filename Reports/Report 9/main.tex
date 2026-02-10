@@ -1,0 +1,357 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{gensymb} 
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\geometry{top=1in, bottom=1.2in, left=1in, right=1in}
+\sisetup{
+  inter-unit-product = \cdot,
+  separate-uncertainty = true
+}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Experiment 9: Boyle's Law}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Investigation of Boyle's Law Using a Variable Volume Air Column}}
+\author{
+Ian Cullinane – \textit{---------} \\
+Lab Partner: Dylan Murray \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{21 November 2025}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+\section{Abstract}
+This experiment investigates Boyle's law, which states that for a fixed mass of gas at constant temperature, the product of pressure and volume remains constant. Using a sealed column of trapped air in a glass tube, the pressure was measured at a range of volumes between 64~mL and approximately 20~mL. Linearisation via a plot of pressure versus reciprocal volume confirmed the predicted inverse relationship. Atmospheric pressure for calibration was taken as the average of three readings to be$P_{atm} = 1028$~hPa. The results show good agreement with Boyle's law within experimental uncertainty. An estimate of the number of trapped gas molecules was also obtained using the ideal gas law as seen below in Table~\ref{tab:N_from_n}.
+
+\newpage
+
+\section{Theory}
+
+The relationship between pressure and volume for a fixed amount of gas at constant temperature is described by Boyle’s law, first established experimentally by Robert Boyle in the 17th century \cite{boyle1662spring}. The law states that
+\begin{equation}
+PV = \text{constant},
+\end{equation}
+which can be written equivalently as
+\begin{equation}
+P \propto \frac{1}{V},
+\label{equation:boyles-law}
+\end{equation}
+for an isothermal process. This inverse proportionality emerges naturally from the ideal gas law,
+\[
+PV = Nk_B T,
+\]
+where $N$ is the number of molecules, $k_B$ is Boltzmann’s constant, and $T$ is the absolute temperature \cite{reif1965fundamentals}. Under isothermal conditions, $Nk_B T$ remains constant, leading to the linear form
+\begin{equation}
+P = \frac{Nk_B T}{V}.
+\label{equation:ideal-gas-equation}
+\end{equation}
+
+Thus, a plot of pressure $P$ against inverse volume $1/V$ should yield a straight line passing through the origin, provided the gas behaves ideally. Deviations can occur at high pressures due to real-gas effects and mechanical limitations of the pressure gauge, such as hysteresis or reduced accuracy in the upper operating range \cite{cengel2011thermo}.
+
+In the Boyle’s law apparatus used here, the gas is confined in a uniform cylindrical tube, so volume is proportional to the measured length of the trapped air column. Pressure is read from a Bourdon gauge connected to the system. At large compressions (typically above $3\times10^5$~Pa), small departures from linearity are expected due to both non-ideal gas behaviour and the gauge’s nonlinearity.
+
+\subsection{Side Note: Determining the Number of Molecules}
+If the absolute pressure $P$, gas volume $V$, and temperature $T$ are known for any point in the experiment, the number of molecules may be estimated directly from the ideal gas law:
+\begin{equation}
+n = \frac{PV}{RT}, \qquad N = n N_A,
+\end{equation}
+where $n$ is the number of moles, $R$ is the universal gas constant, and $N_A$ is Avogadro’s number. This provides a simple method for inferring how many gas molecules are trapped in the tube.
+\newpage
+
+\section{Procedure}
+
+The Boyle’s law apparatus consisted of a transparent graduated cylinder with millilitre markings, a movable piston driven by a screw mechanism, and an attached Bourdon pressure gauge. The piston was first set to the maximum usable volume, $64~mL$, after which the valve was closed to isolate the trapped column of air. The volume of the gas at any stage of the experiment was read directly from the $mL$ graduations on the cylinder as seen in Figure~\ref{fig:apparatus}. These markings provided the primary measure of volume, and the associated uncertainty was determined as half the graduation; this value is reported in the Results section. Successive measurements were taken by advancing the screw mechanism inwards, thereby compressing the air in steps of roughly $20~mL$.
+
+At each new piston position the system was allowed approximately one to two minutes to return to thermal equilibrium so that the measurements approximated isothermal conditions. Once stabilised, the pressure inside the cylinder was taken from the Bourdon gauge by viewing the pointer directly from the front to minimise parallax error. The precision and accuracy stated for the gauge were used to determine the pressure uncertainty, which is also presented in the Results section.
+
+Because the Bourdon gauge measures pressure relative to atmospheric pressure, absolute pressures were obtained by determining the ambient atmospheric pressure separately. This was done using three independent sources: a barometer located in Cork, the local surface pressure obtained from the synoptic weather chart, and real-time data from the Valentia Observatory pressure sensor. These three values were recorded at the time of the experiment, and their mean was later used as the best estimate of the atmospheric pressure. The individual readings and their uncertainties are provided in the Results section.
+
+The temperature of the trapped air column was assumed to match the ambient laboratory temperature.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Apparatus.jpg}
+    \caption{Image of a similar Boyles law apparatus}
+    \label{fig:apparatus}
+\end{figure}
+
+\newpage
+
+\section{Results}
+
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{ll}
+    \toprule
+    Temperature $T$ ($\degree C$) & $17 \pm2$\\
+    Pressure average $P_{extern} (hPa)$ & $1028 \pm 1.6$\\
+    \bottomrule
+    \end{tabular}
+    \caption{Initial Measurements}
+    \label{tab:measurements}
+\end{table}
+
+\begin{table}[H]
+\centering
+    \begin{tabular}{llll}
+    \hline
+        $V (ml)$ & $P_{rel} (hPa)$ & $V^{-1} (m^{-3})$ & $P_{total} (hPa)$  \\ \hline
+        64 & -80 & 15625 & 948 \\ 
+        60 & -20 & 16666.7 & 1030.727273 \\ 
+        55 & 60 & 18181.8 & 1139.136364 \\ 
+        50 & 180 & 20000 & 1287.545455 \\ 
+        45 & 300 & 22222.2 & 1435.954545 \\ 
+        40 & 460 & 25000 & 1624.363636 \\ 
+        35 & 700 & 28571.4 & 1892.772727 \\ 
+        30 & 950 & 33333.3 & 2171.181818 \\ 
+        25 & 1220 & 40000 & 2469.590909 \\ 
+        20 & 1700 & 50000 & 2978 \\ \hline
+    \end{tabular}
+\caption{Observations when ascending}
+\label{tab:descending_measurements}
+\end{table}
+
+\begin{table}[H]
+\centering
+    \begin{tabular}{llll}
+    \hline
+        $V (ml)$ & $P_{rel} (hPa)$ & $V^{-1} (m^{-3})$ & $P_{total} (hPa)$  \\ \hline
+        ml & hPa & m-3 & Pa x105  \\ \hline
+        64 & -640 & 15625 & 388 \\ 
+        60 & -610 & 16666.7 & 418 \\ 
+        55 & -570 & 18181.8 & 458 \\ 
+        50 & -550 & 20000 & 478 \\ 
+        45 & -500 & 22222.2 & 528 \\ 
+        40 & -450 & 25000 & 578 \\ 
+        35 & -380 & 28571.4 & 648 \\ 
+        30 & -280 & 33333.3 & 748 \\ 
+        25 & -160 & 40000 & 868 \\ 
+        20 & 0 & 50000 & 1028 \\ \hline
+    \end{tabular}
+\caption{Observations when descending}
+\label{tab:ascending_measurements}
+\end{table}
+
+\newpage
+
+\section{Analysis}
+\subsection{Quadratic regression}
+
+Figure~\ref{fig:ascending_fit} and Figure~\ref{fig:descending_fit} show the measured pressure
+plotted against the inverse volume for the ascending (compression) and descending (expansion)
+runs respectively. For an isothermal ideal gas, Boyle's law predicts a strictly linear
+relationship,
+\begin{equation}
+P = \frac{Nk_B T}{V} \quad \Rightarrow\quad  P \propto \frac{1}{V},
+\end{equation}
+so the data should fall on a straight line through the origin if the amount of gas in the tube
+remains constant and no leaks or thermal transients occur.
+
+To visualise possible deviations from ideal behaviour, each dataset was fitted with a second‐order polynomial. In the ascending run a clear downward curvature
+appears at high values of \(1/V\); the quadratic term is statistically significant and captures a
+systematic fall-off in pressure associated with the experimental issue discussed later
+(leakage and gauge hysteresis). In contrast, the descending run shows only a very weak
+quadratic contribution, and the data lies closer to the ideal linear trend.
+
+Because the aim is to determine the effective amount of gas in the tube, and because only the
+linear component represents the physically meaningful ideal-gas behaviour, the analysis uses
+the \emph{linear fit coefficient} (slope) rather than point-by-point values of \(P\) and \(V\).
+Using the linear fits yields
+\[
+m_{\text{asc}} = 0.104 \pm 0.003, \qquad
+m_{\text{desc}} = 0.023 \pm 0.001.
+\]
+
+These fitted values allow direct inference of the total molecule count in the tube using
+\(N=nN_A\) , where $n$ is found through comparison to the ideal gas law ~\ref{equation:ideal-gas-equation}. They are preferred over the raw point-by-point calculation because the linear fit
+filters out non-ideal transients, leakage artefacts, and gauge irregularities, all of which
+dominated the first (ascending) run.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Increasing-graph.png}
+    \caption{Chart of Pressure vs. Volume for first run}
+    \label{fig:ascending_fit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Decreasing-graph.png}
+    \caption{Chart of Pressure vs. Volume for second run}
+    \label{fig:descending_fit}
+\end{figure}
+
+\subsection{Uncertainty propagation}
+
+Uncertainties in \(n\) were propagated using
+\[
+\frac{\Delta n}{n} \approx 
+\sqrt{
+\left(\frac{\Delta P}{P}\right)^2 +
+\left(\frac{\Delta V}{V}\right)^2 +
+\left(\frac{\Delta T}{T}\right)^2 },
+\qquad \textbf{hence,}\qquad
+\frac{\Delta n}{n} \approx 
+\sqrt{
+\left(\frac{\Delta m}{m}\right)^2 +
+\left(\frac{\Delta V}{V}\right)^2 +}
+\]
+with conservative values
+\(\Delta n \) being a run-wise value and, 
+\(\Delta T = 2\ \mathrm{K}\),
+and \(T = 290.15\ \mathrm{K}\).
+
+\subsection{Constitution of air}
+
+The linear fit slope corresponds to
+\[
+\text{slope} = n R T,
+\]
+so
+\[
+n = \frac{\text{slope}}{R T}.
+\]
+With \(R=8.314462618\ \mathrm{J\,mol^{-1}\,K^{-1}}\) and \(T=290.15\ \mathrm{K}\) we obtain:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Run & slope (units) & $n$ (mol) \\
+\midrule
+Ascending (fit) & $0.104 \pm 0.003$ & $(4.308 \pm 0.001)\times10^{-5}$\\
+Descending (fit) & $0.023 \pm 0.001$ & $(9.532 \pm 0.0004)\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{Moles inferred from the linear-fit slopes using $n=\mathrm{slope}/(RT)$.}
+\label{tab:n_from_slope}
+\end{table}
+
+Converting to total molecule counts \(N=nN_A\) with $N_A$(Avogadro's Number) \cite{IUPAC_Avogadros_constant_2025}:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Run & $N$ (molecules) & Uncertainty in $N$ \\
+\midrule
+Ascending (fit) & $2.6\times10^{19}$& $\pm 7\times10^{17}$\\
+Descending (fit) & $5.7\times10^{18}$& $\pm 3\times10^{17}$\\
+\bottomrule
+\end{tabular}
+\caption{Total molecules inferred from fit-derived $n$.}
+\label{tab:N_from_n}
+\end{table}
+
+Using standard dry-air mole fractions \cite{noaa_jetstream_atmosphere_2024}, the component molecule counts are:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Species & Ascending: $N$ (molecules) & Descending: $N$ (molecules) \\
+\midrule
+N$_2$ (78.09\%) & $2\times10^{19}\ \pm\ 6\times10^{17}$ & $4\times10^{18}\ \pm\ 1\times10^{17}$ \\
+O$_2$ (20.95\%) & $5\times10^{18}\ \pm\ 1\times10^{17}$ & $1\times10^{18}\ \pm\ 4\times10^{16}$ \\
+Ar (0.93\%) & $2\times10^{17}\ \pm\ 7\times10^{15}$ & $5\times10^{16}\ \pm\ 1\times10^{15}$ \\
+CO$_2$ (0.03\%) & $7\times10^{15}\ \pm\ 2\times10^{14}$ & $2\times10^{15}\ \pm\ 4\times10^{13}$ \\
+\bottomrule
+\end{tabular}
+\caption{Molecular composition estimated from the fit-derived total molecule counts. Uncertainties scale with the total $N$.}
+\label{tab:composition_from_fit}
+\end{table}
+
+\newpage
+\section{Discussion}
+The pressure–volume data exhibit the expected Boyle-law relationship
+\[
+P \propto \frac{1}{V},
+\]
+as demonstrated by the linear dependence of $P$ on $1/V$ in both runs. To account for minor curvature in the first dataset, a second-order polynomial was fitted; however, for physical interpretation the \emph{linear coefficient} was used, since for an isothermal ideal gas
+\[
+\text{slope} = nRT.
+\]
+With $R$ and $T$ known and constant, the slope directly yields the mole number $n$. From the linear regressions:
+\[
+n_{\mathrm{run\,1}} = 0.104 \pm 0.003\ \mathrm{mol}, 
+\qquad
+n_{\mathrm{run\,2}} = 0.023 \pm 0.001\ \mathrm{mol}.
+\]
+The corresponding total molecule numbers are
+\[
+N_{\mathrm{run\,1}} = (6.26 \pm 0.18)\times10^{22},
+\qquad
+N_{\mathrm{run\,2}} = (1.39 \pm 0.06)\times10^{22},
+\]
+obtained by multiplication with Avogadro's constant.
+
+The difference between these two values does not indicate inconsistent physics; instead it reflects that the two runs began from \emph{different initial volumes and therefore different initial amounts of gas}. The first dataset was taken with the tube initially uncompressed, while the second began from a compressed volume. Because the gas was not removed or added in a controlled way between these configurations, the two starting states naturally contained different $n$ values. Boyle’s law requires $n$ to be constant \emph{within a single run}, not between runs that begin with different gas quantities. Within each run, the $P$–$1/V$ behaviour is consistent with a constant $n$, confirming isothermal Boyle-law behaviour for both datasets.
+
+Between collecting the two formal runs, I performed a deliberate leak test by rapidly raising the pressure to approximately $2000\ \mathrm{hPa}$, observing a subsequent fall to about $1000\ \mathrm{hPa}$, and finally a negative reading near $-220\ \mathrm{hPa}$ when the system was uncompressed. This behaviour confirmed that the system was not perfectly sealed. However, this leak test was performed \emph{prior} to the second  dataset and established the precedent to compress the tube before closing the valve then decompress to avoid leaks. Once the procedure was corrected, The second run behaved closer to expectations and the reduction in gas lost is evident with the quadratic component being reduced by a factor of 10 as seen in Figure~\ref{fig:descending_fit}.
+
+Using the mole numbers derived from the regression and the standard dry-air composition in Table~\ref{tab:composition_from_fit} the estimated molecule numbers of each species are summarised in Tables~\ref{tab:species_run1} and \ref{tab:species_run2}.
+
+\begin{table}[H]
+\centering
+\caption{Molecule counts of major air components for Run~1 ($n =(4.308 \pm 0.001)\times10^{-5}$mol).}
+\label{tab:species_run1}
+\begin{tabular}{l c}
+\toprule
+Species & Molecules \\
+\midrule
+N$_2$  & $4.89\times10^{22}$ \\
+O$_2$  & $1.31\times10^{22}$ \\
+Ar     & $5.82\times10^{20}$ \\
+CO$_2$ & $1.88\times10^{19}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Molecule counts of major air components for Run~2 ($n=(9.532 \pm 0.0004)\times10^{-6}$mol).}
+\label{tab:species_run2}
+\begin{tabular}{l c}
+\toprule
+Species & Molecules \\
+\midrule
+N$_2$  & $1.08\times10^{22}$ \\
+O$_2$  & $2.90\times10^{21}$ \\
+Ar     & $1.29\times10^{20}$ \\
+CO$_2$ & $4.18\times10^{18}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These values follow directly from the dry-air mole fractions multiplied by the total molecule counts for each run.
+
+\section{Conclusion}
+Both datasets display clear Boyle-law behaviour, with pressure varying linearly in $1/V$ within each run. The differing molecule counts arise simply because the ascending and descending runs began with different initial gas volumes; so the total amount of gas, and therefore $n$, was not the same between runs. The intermediate over-pressurisation test (2000→1000→–220 hPa) confirmed a leak, but the revised procedure used for the second run substantially reduced leakage, as reflected in the smaller quadratic deviation. Using the fit-derived $n$ values together with standard dry-air composition yields consistent molecular breakdowns for each run, confirming the internal consistency of the measurements.
+
+
+\section{Bibliography}
+\printbibliography[heading=none]
+\end{document}

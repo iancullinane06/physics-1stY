@@ -1,0 +1,306 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{gensymb}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{top=1in, bottom=1.2in, left=1in, right=1in}
+\sisetup{
+  inter-unit-product = \cdot,
+  separate-uncertainty = true
+}
+
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Experiment 3: Resistance of a kettle}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Determination of the resistance of a domestic kettle heating element}}
+\author{
+Ian Cullinane – \textit{---------} \\
+Lab Partner: Dylan Murray \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{31/2/2025}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+%------------------------------------------------
+
+\section{Abstract}
+
+The electrical power and resistance of the heating element of a domestic kettle were determined using a calorimetric method. Known volumes of cold water were added to an already boiled kettle and the time required for the kettle to re-boil was measured. Assuming that all electrical energy supplied to the kettle is converted into heat in the added water, a linear relationship between the re-boil time and the volume of water added was obtained. From the gradient of this relationship, the electrical power of the kettle was calculated, and the resistance of the heating element was subsequently determined using the mains supply voltage. The measured values were found to be consistent with the expected performance of a domestic kettle within experimental uncertainty.
+
+\newpage
+
+%------------------------------------------------
+
+\section{Theory}
+
+When an electric current flows through the heating element of a kettle, electrical energy is dissipated as heat. If the heating element has resistance $R$ and the applied voltage is $V$, the electrical power is
+
+\begin{equation}
+P = I^2R = \frac{V^2}{R}.
+\end{equation}
+
+If the kettle is switched on for a time $t$, the total electrical energy supplied is
+
+\begin{equation}
+\Delta E = Pt.
+\end{equation}
+
+In this experiment, a mass $m_w$ of cold water is added to an already boiled kettle and the time required to re-boil the water is measured. Since the kettle and the original water are initially at $100^\circ$C and return to the same temperature, only the added water absorbs thermal energy. The energy required to raise the temperature of the added water by $\Delta T$ is
+
+\begin{equation}
+\Delta E = c_w m_w \Delta T,
+\end{equation}
+
+where $c_w$ is the specific heat capacity of water.
+
+Equating the electrical energy supplied to the thermal energy gained gives
+
+\begin{equation}
+Pt = c_w m_w \Delta T.
+\label{eq:basic}
+\end{equation}
+
+This predicts that the re-boil time is proportional to the added volume of water. A plot of $t$ versus $v$ should therefore be linear with slope
+
+\begin{equation}
+s = \frac{t}{v} = \frac{c_w \rho_w \Delta T}{P}.
+\end{equation}
+
+Hence,
+
+\begin{equation}
+P = \frac{c_w \rho_w \Delta T}{s}.
+\label{eq:P}
+\end{equation}
+
+and the resistance of the heating element may be found from
+
+\begin{equation}
+R = \frac{V^2}{P}.
+\label{eq:R}
+\end{equation}
+
+\newpage
+
+%------------------------------------------------
+
+\section{Procedure}
+
+A kettle similar to the one seen in Fig.~\ref{fig:kettle} was first filled to the recommended minimum level and brought to the boil. Immediately after the kettle switched off, a measured volume of cold tap water, 250ml, was added using a graduated beaker.
+
+A stopwatch was started at the same time as the kettle was switched on, and the time taken for the kettle to re-boil and automatically switch off was recorded. This procedure was repeated 7 times for the same added volume of water and the average re-boil time was calculated.
+
+The experiment was then repeated for an additional volume of water, 500ml. Before each measurement, some hot water was carefully poured out of the kettle if necessary so that the added volume did not exceed the kettle’s maximum capacity. Some boiled water was always kept in the kettle so that the kettle temperature was approximately $100^\circ$C at the start and end of each timed re-boil.
+
+Any delays in starting or stopping the stopwatch were minimised by preparing the stopwatch in advance, measuring the water during boiling and observing the kettle closely for the switch-off sound.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/image.png}
+    \caption{A kettle}
+    \label{fig:kettle}
+\end{figure}
+
+\newpage
+
+%------------------------------------------------
+
+\section{Results}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+Quantity & Value \\
+\midrule
+Specific heat capacity of water, $c_w$ & $4190~\si{J\,kg^{-1}\,K^{-1}}$ \\
+Density of water, $\rho_w$ & $1.00~\si{kg\,L^{-1}}$ \\
+Initial water temperature & $(10 \pm 5)~\si{\degree C}$ \\
+Final water temperature & $100~\si{\degree C}$ \\
+Temperature change, $\Delta T$ & $(90 \pm 5)~\si{\degree C}$ \\
+Mains voltage, $V$ & $230~\si{V}$ \\
+\bottomrule
+\end{tabular}
+\caption{Constants and fixed quantities used in the analysis.}
+\label{tab:const}
+\end{table}
+
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{cccccc}
+  \toprule
+  Volume added $ml$ (v) & $t_1$ (s) & $t_2$ (s) & $t_3$ (s)  & $t_4$ (s) & $t_5$ (s) \\
+  \midrule
+  0.25 & 35.38 & 35.42 & 36.54 & 35.48 & 35.92 \\
+  0.5 & 65.89 & 67.33 & 69.38 & 65.33 & 65.08 \\
+  \bottomrule
+  \end{tabular}
+  \caption{Measured re-boil times for each added volume of water.}
+  \label{tab:data}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{cccccc}
+  \toprule
+  Volume added $v$ (ml) & $\Delta t$\\
+  \midrule
+  0.25 & $36 \pm 2$ \\
+  0.5 & $65 \pm 4$ \\
+  \bottomrule
+  \end{tabular}
+  \caption{Average measured re-boil times for each added volume of water.}
+  \label{tab:avg_data}
+\end{table}
+
+\newpage
+
+%------------------------------------------------
+
+\section{Analysis}
+
+From the linear fit seen in Fig.~\ref{fig:graph}, the slope of the graph was found to be
+
+\begin{equation}
+s = (123 \pm 3)\,\si{s\,L^{-1}}.
+\end{equation}
+
+Using Eq.~\ref{eq:P}, the electrical power of the kettle was calculated as
+
+\begin{equation}
+P=\frac{c_w \rho_w \Delta T}{s}.
+\end{equation}
+
+Substituting the measured and given values gives
+
+\begin{equation}
+P=\frac{(4190)(1.0)(90)}{123}=3.06\times10^3~\si{W}.
+\end{equation}
+
+Hence,
+
+\begin{equation}
+P=(3.1\pm0.2)\times10^3~\si{W}.
+\end{equation}
+
+The resistance of the heating element was then calculated using
+
+\begin{equation}
+R=\frac{V^2}{P}.
+\end{equation}
+
+Using $V=230~\si{V}$ gives
+
+\begin{equation}
+R=\frac{230^2}{3055}=17.4~\si{\ohm},
+\end{equation}
+
+and therefore
+
+\begin{equation}
+R=(17\pm1)\,\si{\ohm}.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Chart.png}
+    \caption{Time to re-boil plotted against the volume added.}
+    \label{fig:graph}
+\end{figure}
+
+\newpage
+
+%------------------------------------------------
+
+\section{Discussion}
+
+The re-boil time was found to increase linearly with the volume of cold
+water added to the kettle. This behaviour is consistent with the
+calorimetric model described in Section~2, in which the electrical energy
+supplied by the heating element is assumed to be converted into thermal
+energy in the added water.
+
+The electrical power obtained,
+$P=(3.1\pm0.2)\times10^3~\si{W}$, is in good agreement with the typical
+rated power of a domestic electric kettle, which is usually between
+$2.5~\si{kW}$ and $3.0~\si{kW}$. The corresponding resistance of the
+heating element, $R=(17\pm1)\,\si{\ohm}$, is also consistent with the
+expected value for a resistive appliance operating from a $230~\si{V}$
+mains supply.
+
+The main limitation of the experiment is the assumption that all of the
+electrical energy supplied to the kettle is used to heat only the added
+water. In practice, a significant fraction of the energy is transferred
+to the body of the kettle and lost to the surrounding air. In addition,
+some energy is removed through evaporation and the production of steam
+near the boiling point. These effects lead to an underestimate of the
+true electrical power delivered to the water and therefore introduce a
+systematic error in the calculated resistance.
+
+Another important source of uncertainty arises from the initial
+temperature of the cold tap water. This temperature was not measured
+directly and was instead estimated, resulting in a relatively large
+uncertainty in the temperature change $\Delta T$. Human reaction time
+when starting and stopping the stopwatch also contributes to the timing
+uncertainty, particularly for the smaller added volume where the re-boil
+time is short.
+
+Finally, the automatic switch-off mechanism of the kettle introduces
+additional uncertainty, since the kettle does not switch off exactly at
+$100^\circ\si{C}$ and a short delay occurs after boiling is reached.
+
+Despite these limitations, the linearity of the data and the reasonable
+agreement with typical kettle specifications indicate that the
+calorimetric method provides a reliable estimate of the power and
+resistance of the heating element.
+
+\newpage
+
+%------------------------------------------------
+
+\section{Conclusion}
+
+The electrical power and resistance of a domestic kettle heating element
+were determined using a calorimetric method based on measuring the
+re-boil time for known volumes of added cold water. A linear relationship
+between re-boil time and added water volume was observed, as predicted by
+the theoretical model.
+
+From the gradient of the $t$ versus $v$ graph, the electrical power of
+the kettle was found to be
+
+\[
+P=(3.1\pm0.2)\times10^3~\si{W},
+\]
+
+and the resistance of the heating element was determined as
+
+\[
+R=(17\pm1)\,\si{\ohm}.
+\]
+
+These values are consistent with those expected for a typical domestic
+electric kettle operating from a $230~\si{V}$ mains supply.
+
+
+\end{document}

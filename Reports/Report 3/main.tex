@@ -1,0 +1,273 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{makecell}
+\usepackage{booktabs}
+\setlength{\headheight}{14.49998pt}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+\sisetup{separate-uncertainty=true}
+\usepackage[T1]{fontenc}
+
+
+\title{To investigate motion with constant acceleration and determine the coefficient of kinetic friction between two surfaces.}
+\author{
+Ian Cullinane - \textit{---------} \\[0.5em]
+Lab partner: Dylan Murray \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{10/10/25}
+
+\geometry{top=.9in, bottom=1.3in, left=.9in, right=.9in}
+\setlength{\headheight}{15pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Lab Report "Coefficient of kinetic friction"}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Abstract}
+The purpose of this experiment was to investigate motion with constant acceleration using a block and pulley system and to determine the coefficient of kinetic friction between a wooden block and a flat surface. A block of known mass was connected to a hanging mass via a light string passing over a pulley. By varying the hanging mass and measuring the resulting acceleration, the coefficient of kinetic friction (\( \mu_k \)) was determined using Newton’s second law. The average value obtained for \( \mu_k \) was \( 0.33 \pm 0.01\), consistent with literature values for wood-on-wood contact.
+
+\newpage
+
+\section{Theory}
+
+\subsection{Newton’s Second Law of Motion}
+According to Newton’s second law, the acceleration \( a \) of a body is directly proportional to the net external force \( F\) acting on it and inversely proportional to its mass \( m \):
+\[
+F = m a
+\]
+In a system involving two connected masses; one on a horizontal surface (\( M\)) and the other hanging vertically (\( m
+\)); the acceleration is caused by the weight of the hanging mass, opposed by the frictional force acting on the block. \cite{halliday2013fundamentals}
+
+\subsection{Kinetic Friction}
+When two surfaces move relative to each other, a resistive force called kinetic friction (\( F_k \)) acts opposite to the direction of motion. It is proportional to the normal reaction (\( N \)):
+\[
+\vec{F_k} = -\mu_k |F_N|\hat{v}
+\]
+where \( \mu_k \) is the coefficient of kinetic friction, \( F_N = F_W = M g \) for a horizontal surface and $\hat{v}$ is the unit vector in the direction of travel. \cite{serway2018physics}
+
+\subsection{Equations of Motion for the System}
+Consider the setup in Figure~\ref{fig:Setup}.  
+For the Block of mass \( M \) according to Figure~\ref{fig:Forces}:
+\[
+    m_{total}a = F_{net} = F_m - F_k
+\]
+Where $F_m$ is the force given by the hanging mass and $f_k$ is the force given by the kinetic friction. Substituting in for the forces gives:
+\[
+(m+M)a = mg - \mu_kMg
+\]
+Then rearranging for \( \mu_k \) gives:
+\[
+\boxed{\mu_k = \frac{m}{M}-(1+\frac{m}{M})\frac{a}{g}}
+\]
+This equation allows \( \mu_k \) to be determined once the acceleration is measured experimentally.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Forces.jpg}
+    \caption{Diagram of forces acting on the wooden block.}
+    \label{fig:Forces}
+\end{figure}
+
+\newpage
+
+\section{Procedure}
+The block of mass \( M \) was placed on a smooth wooden surface and connected via a light string to a hanging mass \( m \) over a pulley as seen in Figure~\ref{fig:Setup}. The pulley was checked for friction and aligned with the string.
+
+The system was released from rest, and the motion of the block was recorded using a motion sensor to calculate the acceleration as seen on the left in Figure~\ref{fig:Setup}.
+
+Caution was taken to ensure that the pulley was released without any initial push and that it was orthogonal to the motion sensor to avoid any variation.
+
+After releasing the block the displacement was measured at regular intervals using loggerpro as seen in Figure~\ref{fig:Regression}.
+
+This was repeated 10 times for different masses. 
+
+The acceleration was then calculated using quadratic regression as seen in Figure~\ref{fig:Regression}.
+
+\[
+    x = At^2 + Bt + C
+\]
+Following from the function for displacement with respect to velocity and displacement being:
+\[
+    x =\frac{1}{2}at^2+vt+x_o
+\]
+The acceleration($a$) was found as twice the coefficient of the $t^2$ term;
+\[
+    a = 2A
+\]
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/Apparatus.jpg}
+    \caption{Experimental setup showing the wooden block on the table connected by string to a hanging mass over a pulley.}
+    \label{fig:Setup}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/Regression.jpg}
+    \caption{Loggerpro showing quadratic regression fit for one run.}
+    \label{fig:Regression}
+\end{figure}
+
+\newpage
+
+\section{Observations}
+\begin{table}[!ht]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$m$ (kg) & $M$ (kg)& $m/M$ & $a$ (m/s$^2$) & $\mu_k$(-)\\
+\hline
+0.15 & 0.482 & 0.311203 & 0.17594 & 0.287663 \\
+0.15 & 0.482 & 0.311203 & 0.12200 & 0.294880 \\
+0.15 & 0.482 & 0.311203 & 0.12944 & 0.293885 \\
+0.15 & 0.482 & 0.311203 & 0.16138 & 0.289611 \\
+0.15 & 0.482 & 0.311203 & 0.16390 & 0.289274 \\
+0.15 & 0.482 & 0.311203 & 0.14818 & 0.291377 \\
+0.15 & 0.482 & 0.311203 & 0.06546 & 0.302445 \\
+0.15 & 0.482 & 0.311203 & 0.07842 & 0.300711 \\
+0.15 & 0.482 & 0.311203 & 0.06234 & 0.302862 \\
+0.15 & 0.482 & 0.311203 & 0.12340 & 0.294693 \\ [.25cm]
+0.20 & 0.482 & 0.414938 & 0.57540 & 0.331861 \\
+0.20 & 0.482 & 0.414938 & 0.47420 & 0.346472 \\
+0.20 & 0.482 & 0.414938 & 0.57340 & 0.332149 \\
+0.20 & 0.482 & 0.414938 & 0.55720 & 0.334488 \\
+0.20 & 0.482 & 0.414938 & 0.53480 & 0.337723 \\
+0.20 & 0.482 & 0.414938 & 0.48720 & 0.344595 \\
+0.20 & 0.482 & 0.414938 & 0.44820 & 0.350226 \\
+0.20 & 0.482 & 0.414938 & 0.53700 & 0.337405 \\
+0.20 & 0.482 & 0.414938 & 0.48260 & 0.345259 \\
+0.20 & 0.482 & 0.414938 & 0.44360 & 0.350890 \\ [.25cm]
+0.25 & 0.482 & 0.518672 & 0.96020 & 0.369873 \\
+0.25 & 0.482 & 0.518672 & 0.95460 & 0.370741 \\
+0.25 & 0.482 & 0.518672 & 0.96600 & 0.368975 \\
+0.25 & 0.482 & 0.518672 & 1.00360 & 0.363148 \\
+0.25 & 0.482 & 0.518672 & 1.05180 & 0.355678 \\
+0.25 & 0.482 & 0.518672 & 0.97520 & 0.367549 \\
+0.25 & 0.482 & 0.518672 & 0.99360 & 0.364697 \\
+0.25 & 0.482 & 0.518672 & 1.03200 & 0.358747 \\
+0.25 & 0.482 & 0.518672 & 0.98540 & 0.365968 \\
+0.25 & 0.482 & 0.518672 & 0.96660 & 0.368882 \\
+\hline
+\end{tabular}
+\caption{Experimental data showing relationship between mass, acceleration, and kinetic friction coefficient.}
+\label{tab:Observations}
+\end{table}
+
+\newpage
+
+\section{Calculations}
+\subsection{Arithmetic analysis}
+The coefficient of kinetic friction was calculated directly from the rearranged equation derived in the Theory section,
+\[
+\mu_k = \frac{m}{M} -\left(1+\frac{m}{M}\right)\frac{a}{g},
+\]
+using \(g = \SI{9.81}{m/s^2}\).
+
+A single worked example (first row of Table~\ref{tab:Observations}) demonstrates the substitution. Substituting \(m=\SI{0.150}{kg}\), \(M=\SI{0.482}{kg}\) and \(a=\SI{0.17594}{m/s^2}\) gives
+\[
+\frac{m}{M} = \frac{0.150}{0.482} = 0.311203,
+\]
+\[
+\left(1+\frac{m}{M}\right)\frac{a}{g} = (1 + 0.311203)\frac{0.17594}{9.81} = 0.0235158,
+\]
+and hence
+\[
+\mu_k = 0.311203 - 0.0235158 = 0.287663,
+\]
+the same calculation was performed for each row of the table.
+
+The full set of thirty calculated \(\mu_k\) values (ten trials for each of the three nominal values of \(m\)) were averaged to produce an overall experimental coefficient of kinetic friction for each mass ($m$) as seen in Table~\ref{tab:Results}.
+
+To quantify the uncertainty in this mean I used the sample standard deviation and the standard error of the mean. The sample standard deviation of the first ten values is \(s = 0.0.00557\), giving a standard error
+\[
+\text{SEM} = \frac{s}{\sqrt{N}} = \frac{0.00557}{\sqrt{10}} \approx 0.0017.
+\]
+Reporting the mean with twice the standard error (rounded appropriately) yields the experimental result:
+\[
+    \mu_k = 0.295 \pm 0.004.
+\]
+for the mass $m = 0.15kg$. The same calculations were computed for the other means and can be found in Table~\ref{tab:Results}.
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{c|c|c}
+\hline
+mass $m$ (kg) & coefficient $\bar{\mu_k}$(-)& $2\sigma$\\
+\hline
+0.15& 0.295& 0.004\\
+0.20& 0.341& 0.005\\
+0.25& 0.365& 0.003\\
+$\hat{m}$& .33& .01 \\
+\hline
+\end{tabular}
+\caption{Arithmetic means for the coefficient of kinetic friction}
+\label{tab:Results}
+\end{table}
+
+These group means demonstrate a systematic increase in the computed \(\mu_k\) with the change in the measured conditions; possible reasons for this behaviour are discussed in the Discussion section. the high SEM for the total average is consistent with expectation due to the variation across the different masses.
+
+Propagation of uncertainty from the measured acceleration into \(\mu_k\) can be obtained by linearising the expression for \(\mu_k\) with respect to \(a\). Treating \(m\) and \(M\) as exact for this propagation, the partial derivative with respect to \(a\) is
+\[
+\frac{\partial \mu_k}{\partial a} = -\frac{1+m/M}{g}.
+\]
+Thus a small uncertainty \(\delta a\) in the measured acceleration produces an uncertainty in \(\mu_k\) of
+\[
+\delta \mu_k \approx \left|\frac{1+m/M}{g}\right| \delta a.
+\]
+For the first-row example (\(m/M\approx 0.3112\)) this factor equals \((1+0.3112)/9.81 \approx 0.1336\); therefore a \(\SI{0.005}{m/s^2}\) uncertainty in \(a\) would imply approximately a \(\delta\mu_k \approx 0.00067\) contribution to the uncertainty in \(\mu_k\). The total uncertainty quoted above for the mean is dominated by run-to-run spread rather than by a single acceleration measurement uncertainty.
+
+\subsection{Graphical analysis}
+\begin{figure}[b]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Chart.jpg}
+    \caption{Graph of coefficient of kinetic friction with respect to the hanging mass shows a slight upward trend.}
+    \label{fig:Graph}
+\end{figure}
+
+The graph in Figure~\ref{fig:Graph} illustrates the relationship between the coefficient of kinetic friction (\( \mu_k \)) and the hanging mass used to pull the block. The data reveal a small but consistent increase in the calculated value of \( \mu_k \) as the hanging mass increases. This trend indicates that the apparent friction between the block and the surface slightly increases when the pulling force becomes larger.
+
+Overall, the graphical analysis supports the conclusion that the kinetic friction remained approximately constant but exhibited minor load-dependent behaviour due to real physical influences such as pulley resistance and velocity-dependent surface interactions.
+
+Additionally back propagation of the the data points yields a value of $0.1924$ as an approximate value for the static friction($\mu_s$). This was done using linear regression, a method applicable as the data points have an $R^2$ correlation coefficient of $.9954$.
+\newpage
+\section{Discussion}
+
+The results of this investigation confirmed that the motion of the block-and-pulley system obeyed Newton’s second law of motion, with acceleration increasing proportionally to the net force produced by the hanging mass. However, a notable feature of the data is that three distinct mean values of the coefficient of kinetic friction (\( \mu_k \)) were obtained for the three different hanging masses. The calculated coefficients were \( 0.295 \pm 0.004 \), \( 0.341 \pm 0.005 \), and \( 0.365 \pm 0.003 \) for hanging masses corresponding to 0.15~kg, 0.20~kg, and 0.25~kg respectively. Since the surfaces in contact remained the same throughout, the variation in \( \mu_k \) cannot be explained by a change in materials or contact area, and therefore likely reflects the dynamic response of the system under differing applied forces rather than simple experimental error.
+
+Acceleration was proven to be constant according to Newton's laws of motion \(F=ma\). As seen in fig~\ref{fig:Regression}. The curve of displacement with respect to time can be plotted perfectly as a quadratic.
+
+In theory, the coefficient of kinetic friction should remain constant for a given pair of surfaces, independent of the magnitude of the applied force. However, in practical systems such as this one, several physical and mechanical effects can cause apparent variations in the measured value. As the hanging mass increased, the string tension and overall acceleration of the system also increased. This led to faster motion of the block, which in turn can influence the effective frictional behaviour at the interface. For many materials, including wood, the kinetic frictional force is slightly dependent on the sliding speed; at higher velocities, surface vibrations and localised heating can modify the microscopic contact points, effectively increasing the measured friction coefficient over short intervals.
+
+Another contributing factor is the dynamic nature of the frictional transition. At lower pulling forces (lighter hanging masses), the block may have experienced intermittent sticking or partial static friction at the start of motion, causing a lower apparent value of \( \mu_k \) once averaged over the run. As the hanging mass increased, the applied force was sufficient to maintain continuous, steady motion. However, because the acceleration equation used to calculate \( \mu_k \) assumes perfect uniform acceleration and negligible pulley friction, any additional energy losses; such as bearing friction in the pulley or air drag on the string; become more significant as the system accelerates faster. These unaccounted resistive forces effectively increase the calculated value of \( \mu_k \), even though they are not due to the surface contact itself.
+
+It is also possible that the string did not remain perfectly horizontal at higher accelerations, producing a small vertical component of tension that slightly reduced the normal force acting on the block. This would alter the balance of forces in the theoretical model, leading to systematic deviations in the computed friction coefficient. Furthermore, minor variations in the motion sensor alignment or timing resolution could produce small changes in the measured acceleration, which would propagate nonlinearly through the equation for \( \mu_k \).
+
+Another factor to consider is that as heavier loads were applied, the tension in the string increased, the strings attachment point is not planar to the sliding surface and so could cause variations in the Normal force by inducing a rotation. Secondly the surface adhesion which gives rise to the friction may have been altered as the block was pulled off axis by this non-planar attachment point.
+
+Additionally, increasing the hanging mass magnifies the tension in the string, thereby increasing the force transmitted through the pulley. Any residual resistance within the pulley bearings becomes more significant under these conditions and contributes to the effective friction opposing motion. This added resistance is not included in the calculation of \( \mu_k \) as it does not originate from the contact between the wooden surfaces, producing an apparent increase in the measured coefficient.
+
+Despite these variations, the three experimentally obtained coefficients are consistent in magnitude and fall within the accepted range for dry wood-on-wood contact (\(0.25 \leq \mu_k \leq 0.5\)) \cite{engineeringtoolbox_friction}. The upward trend in measured friction with increasing hanging mass therefore likely reflects a combination of dynamic surface effects, increased motion speed, and secondary mechanical losses within the apparatus rather than random measurement error. The overall consistency of the trend across multiple trials supports the conclusion that the observed differences are physically meaningful and reproducible.
+
+Regarding the static friction coefficient, an approximate value was estimated via extrapolation. However, this estimate was lower than the measured kinetic friction coefficient, which is physically inconsistent since $\mu_s$ is generally greater than $\mu_k$. This discrepancy likely arises from limitations in the extrapolation method and the fact that additional factors influencing static friction, such as surface adhesion, were not captured in the measurement process. 
+
+In summary, although the coefficient of kinetic friction is theoretically independent of the applied force, the experimental data indicate a slight dependence on the hanging mass in this system. This dependence arises from a combination of real-world effects—including velocity-dependent friction, pulley resistance, and small systematic deviations from the idealised force model; rather than inconsistencies in measurement. The experiment thus not only confirmed the principles of constant acceleration but also highlighted the subtle complexities involved in measuring kinetic friction under varying dynamic conditions.
+
+\section{References}
+\printbibliography
+
+\end{document}

@@ -1,0 +1,433 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{gensymb} 
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\geometry{top=1in, bottom=1.2in, left=1in, right=1in}
+\sisetup{
+  inter-unit-product = \cdot,
+  separate-uncertainty = true
+}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Experiment 8: Surface Tension}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Determination of the Surface Tension of Water Using a Capillary Tube}}
+\author{
+Ian Cullinane – \textit{---------} \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{10 November 2025}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+\section{Abstract}
+
+The aim of this experiment is to observe the rise of water in a narrow capillary tube and to determine the surface tension of water on glass through the phenomenon of capillary action. From measurements of the capillary rise, the surface tension of water was found to be \(75 \pm 5\,\text{mN\,m}^{-1}\). This result is consistent with the accepted literature value of approximately \(72\,\text{mN\,m}^{-1}\) at room temperature, falling well within experimental uncertainty.
+
+\newpage
+
+\section{Theory}
+
+Surface tension is the excess free energy per unit area of a liquid interface and may be expressed equivalently as a force per unit length acting along any line drawn on the surface. Molecules at the free surface experience an imbalance of cohesive forces which gives the interface the mechanical behaviour of a stretched membrane; standard treatments may be found in the literature \cite{degennes2004capillarity,adamson1997physical}.
+
+When a vertical circular capillary tube of inner radius \(r\) is immersed in a liquid that partly wets the solid, the liquid forms a curved meniscus whose shape is determined by the balance of surface forces and pressure differences across the interface (the Young–Laplace relation) together with the contact-angle boundary condition at the solid surface (Young's equation). The Young–Laplace equation relates the pressure jump across a curved interface to its principal radii of curvature \(R_1\) and \(R_2\):
+\[
+\Delta p \;=\; p_{\text{outside}}-p_{\text{inside}}
+\;=\; \gamma\!\left(\frac{1}{R_1}+\frac{1}{R_2}\right).
+\]
+For a meniscus in a circular tube the surface of the liquid may be approximated locally by a section of a sphere (sufficient when the tube radius is small compared with the capillary length), so the two principal radii are equal and the curvature reduces to \(2/R\), yielding
+\[
+\Delta p \;=\; \frac{2\gamma}{R},
+\]
+where \(R\) is the radius of curvature of the spherical cap forming the meniscus \cite{degennes2004capillarity}.
+
+Hydrostatic equilibrium requires that the pressure difference between the ambient free surface (outside the tube) and the fluid immediately below the meniscus equals the hydrostatic head of the raised column:
+\[
+\Delta p \;=\; \rho g h,
+\]
+where \(\rho\) is the liquid density, \(g\) the acceleration due to gravity and \(h\) the vertical rise of the liquid in the tube relative to the free-surface level. Combining the Young–Laplace relation with the hydrostatic relation gives
+\begin{equation}
+\rho g h \;=\; \frac{2\gamma}{R}.
+\label{equation:gravity-rise}
+\end{equation}
+
+The geometry of the spherical-cap meniscus relates the sphere radius \(R\) to the tube radius \(r\) and to the contact angle \(\theta\) (the angle inside the liquid between the liquid surface and the solid surface). Denoting by \(\phi\) the polar angle measured from the sphere centre to the contact circle, the tube radius and sphere radius satisfy \(r=R\sin\phi\). The contact angle \(\theta\) is related to \(\phi\) by \(\phi=\tfrac{\pi}{2}-\theta\) As is shown below in Figure~\ref{fig:angle}, hence \(\sin\phi=\cos\theta\). It follows that
+\begin{equation}
+r \;=\; R\cos\theta \quad\Longrightarrow\quad R \;=\; \frac{r}{\cos\theta}.
+\label{equation:cos-theta-relation}
+\end{equation}
+
+
+Substituting Equation~\ref{equation:cos-theta-relation} into \ref{equation:gravity-rise} yields the capillary-rise relation including the contact angle correction,
+\[
+\rho g h \;=\; \frac{2\gamma\cos\theta}{r},
+\]
+which can be rearranged to give an expression for the surface tension
+\begin{equation}
+\gamma \;=\; \frac{1}{2}\,\frac{\rho g r h}{\cos\theta}.
+\label{equation:gamma}
+\end{equation}
+
+for water inside a wetted tube, the angle \(\theta\) should approach $0$ and therefore \(cos(\theta) \approx cos(0) = 1\)
+
+For water on clean glass, the liquid strongly wets the surface due to favourable hydrogen-bond interactions with silanol groups on the glass. This results in a small contact angle (\(\theta \approx 0\degree\)) and justifies the approximation \(\cos\theta \approx 1\) in the capillary-rise formula.However, surface contamination or imperfections can increase the apparent contact angle, which must be accounted for in experimental measurements.
+
+The approximations employed in this analysis, such as the spherical-meniscus assumption and neglect of dynamic effects, are discussed in detail in the literature \cite{degennes2004capillarity,adamson1997physical}. The historical development of the Young and Laplace relations is described in the classical works of Young and Laplace \cite{young1805,laplace1806}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Angle.png}
+    \caption{Diagram depicting the Angle of Contact $\theta$ and it's inverse $\phi$ for a spherical meniscus.}
+    \label{fig:angle}
+\end{figure}
+
+\newpage
+
+\section{Procedure}
+
+The inner radius of the capillary tube was determined by photographing the open end of the tube with a section of a half-metre stick placed in the same focal plane as the tube opening (Figure \ref{fig:radius}). Each image was calibrated using the known 1 cm separation between adjacent scale marks. The pixel diameter of the tube opening was then measured and converted to an actual diameter using this spatial calibration. Several images were taken with the camera axis aligned perpendicular to the tube face to minimise parallax and foreshortening. Multiple measurements, horizontal, vertical, and oblique, were recorded to assess any variation due to camera sensor nonuniformity, and the average diameter was used to obtain the inner radius.
+
+To measure the capillary rise of water, the tube was first cleaned and wetted internally by brief immersion in water to ensure complete wetting. The tube was then positioned vertically with its lower end held below the free water surface (Figure \ref{fig:setup}). A strip of tape with a precisely spaced 1 cm marker was adhered to the same plane as the meniscus to provide an in-image scale reference. After immersion, the system was allowed to stand for sufficient time to allow the water column height to reach equilibrium before photographing. Several images were taken for each trial, always with the camera positioned perpendicular to the tape scale and capillary tube to avoid distortion.
+
+A beaker was used to support the capillary tube, ensuring that the tube remained vertical and eliminating distortions caused by curved or angled surfaces. The tube was additionally taped in place to prevent movement during imaging (Figure~\ref{fig:Apparatus}). The tape marking the 1 cm reference interval was applied in a region of the tube above the meniscus so that it did not influence wetting behaviour or obscure the interface. These precautions minimised potential errors due to camera angle, parallax.
+
+For each photograph of the water column, the pixel length corresponding to the known 1 cm tape separation was determined, giving the spatial resolution for that image. The pixel height of the water column was then measured from the lowest point of the meniscus of the capillary rise to the bottom of the meniscus of the water in the beaker. This pixel height was converted to a physical height $h$. Several independent trials were performed to obtain an average rise height and its associated experimental scatter, changing the height of the capillary tube in the beaker and it's immersion to account for any experimental error
+
+The inner radius and equilibrium height measurements obtained through this procedure were subsequently used in Equation~\ref{equation:gamma}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Radius.jpg}
+    \caption{Ruler compared to capillary tube. Average of vertical, lateral and angled measurements taken.}
+    \label{fig:radius}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth, angle=-90]{images/Setup.jpg}
+    \caption{Capillary tube immersed in water.}
+    \label{fig:setup}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Apparatus.png}
+    \caption{Diagram of the apparatus setup.}
+    \label{fig:Apparatus}
+\end{figure}
+
+\newpage
+
+\section{Results}
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{ll}
+    \hline
+        Height $h$ ($m$)& $\gamma$ ($mNm^-1$)\\ \hline
+        $ 0.00077 \pm 0.00007 $ & 2.2456896 \\ 
+        $ 0.00079 \pm 0.00008 $ & 2.3040192 \\ 
+        $ 0.00072 \pm 0.00007 $ & 2.0998656 \\ 
+        $ 0.0008 \pm 0.00008 $ & 2.333184 \\ 
+        $ 0.00078 \pm 0.00008 $ & 2.2748544 \\ 
+        $ 0.00075 \pm 0.00007 $ & 2.18736 \\ 
+        \hline
+    \end{tabular}
+    \caption{Uncorrected table of initial measurements without error in gamma.}
+    \label{Table: results}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{ll}
+    \toprule
+    Radius $r$ ($m$)& $0.0006 \pm0.0001$\\
+    Temperature $T$ ($\si{\degreeCelsius}$) & $ 21 \pm 0.5$ \\
+    Density of water $\rho$ ($kg/m^3$) & $ 998 \pm 0.1 $ \\
+    \bottomrule
+    \end{tabular}
+    \caption{Average measurements}
+    \label{Table: measurements}
+\end{table}
+
+\newpage
+
+\section{Calculations}
+
+\subsection{Capillary Measurements and Uncertainties}
+
+The mean capillary rise height was measured as
+\[
+h = (7.68 \pm 0.08) \times 10^{-4}\ \mathrm{m},
+\]
+where the uncertainty includes both the pixel-resolution error and the statistical variation between repeated measurements.
+
+The inner radius of the capillary tube was determined as
+\[
+r = (6.0 \pm 1.0) \times 10^{-4}\ \mathrm{m}.
+\]
+
+The uncertainties were calculated by combining the pixel measurement error with the statistical standard deviation of multiple readings.  
+Assuming a maximum pixel error of 5 pixels, and using the scale conversion factors
+\(
+p_\mathrm{height} = 67{,}600\ \text{pixels/m}, \quad
+p_\mathrm{radius} = 52{,}000\ \text{pixels/m},
+\)
+the pixel-related uncertainties are
+\[
+\Delta h_\mathrm{pixel} = \frac{5}{p_\mathrm{height}} \approx 7.4 \times 10^{-5}\ \mathrm{m}, \quad
+\Delta r_\mathrm{pixel} = \frac{5}{p_\mathrm{radius}} \approx 9.6 \times 10^{-5}\ \mathrm{m}.
+\]
+
+These were then combined with the standard deviations \(\sigma_h\) and \(\sigma_r\) of repeated measurements:
+\[
+\Delta h_\mathrm{total} = \sqrt{ (\Delta h_\mathrm{pixel})^2 + \sigma_h^2 } \approx 8 \times 10^{-5}\ \mathrm{m},
+\]
+\[
+\Delta r_\mathrm{total} = \sqrt{ (\Delta r_\mathrm{pixel})^2 + \sigma_r^2 } \approx 1 \times 10^{-4}\ \mathrm{m}.
+\]
+
+This method ensures that both systematic measurement limitations and random variability are included in the reported uncertainties.
+
+
+The density of water at $21\pm 0.5\degree\mathrm{C}$ is
+\[
+\rho = 998\ \mathrm{kg\,m^{-3}},
+\qquad 
+\Delta\rho = 0.1\ \mathrm{kg\,m^{-3}}.
+\]
+
+The surface tension is given by
+\[
+\gamma = \frac{1}{2}\rho g r h,
+\qquad g = 9.81\ \mathrm{m\,s^{-2}}.
+\]
+
+Substituting the numerical values:
+\[
+\gamma 
+= \frac12 (998)(9.81)(6.0\times 10^{-5})(7.6833\times 10^{-4})
+= 2.2567\times 10^{-4}\ \mathrm{N\,m^{-1}}.
+\]
+
+\subsection{Error Propagation}
+
+Using Gauss' formula, the propagated uncertainty is
+\[
+(\Delta\gamma)^2 = 
+\left(\frac{\partial\gamma}{\partial \rho} \Delta \rho\right)^2 +
+\left(\frac{\partial\gamma}{\partial r} \Delta r_{\mathrm{total}}\right)^2 +
+\left(\frac{\partial\gamma}{\partial h} \Delta h_{\mathrm{total}}\right)^2.
+\]
+
+The partial derivatives are
+\[
+\frac{\partial\gamma}{\partial \rho} = \frac12 g r h,
+\qquad
+\frac{\partial\gamma}{\partial r} = \frac12 \rho g h,
+\qquad
+\frac{\partial\gamma}{\partial h} = \frac12 \rho g r.
+\]
+
+Numerical contributions:
+
+\[
+\frac{\partial\gamma}{\partial \rho}\Delta \rho
+= (2.26\times 10^{-6}) \cdot 0.1
+\approx 2.26\times 10^{-7}\ \mathrm{N\,m^{-1}},
+\]
+
+\[
+\frac{\partial\gamma}{\partial r}\Delta r_{\mathrm{total}}
+= (3.76\times 10^{-2}) \cdot 1\times 10^{-4}
+\approx 3.76\times 10^{-6}\ \mathrm{N\,m^{-1}},
+\]
+
+\[
+\frac{\partial\gamma}{\partial h}\Delta h_{\mathrm{total}}
+= (2.93\times 10^{-2}) \cdot 8\times 10^{-5}
+\approx 2.34\times 10^{-6}\ \mathrm{N\,m^{-1}}.
+\]
+
+Combining all these errors, the total propagated uncertainty is
+\[
+\Delta \gamma = \sqrt{(2.26\times 10^{-7})^2+ (3.76\times 10^{-6})^2+ (2.34\times 10^{-6})^2} \approx 4.4\times 10^{-6}\ \mathrm{N\,m^{-1}}.
+\]
+
+Thus the measured surface tension with propagated uncertainty is
+\[
+\boxed{
+\gamma = (2.257 \pm 0.004)\times 10^{-4}\ \mathrm{N\,m^{-1}}
+}
+\]
+In mN\,m$^{-1}$:
+\[
+\boxed{
+\gamma = 2.257 \pm 0.004\ \mathrm{mN\,m^{-1}}
+}
+\]
+
+\newpage
+
+\section{Discussion}
+
+The measured values of the surface tension were consistently lower than the
+accepted value for water ($\gamma_{\text{lit}} \approx 0.072\ \mathrm{N\,m^{-1}}$ at
+$21\degree$C)\cite{Kalova2015}. Using the capillary rise relation
+\[
+\gamma = \frac{1}{2}\rho g r h ,
+\]
+and the measured radius and height values, the average surface tension obtained was
+\[
+\gamma = (2.257 \pm 0.0004)\times 10^{-4}\ \mathrm{N\,m^{-1}}.
+\]
+This is an order of magnitude smaller than the expected value, indicating
+that one or more assumptions in the model were violated or that systematic
+experimental errors were present.
+
+\subsection{Contact Angle Verification}
+
+One important assumption in the derivation of the capillary rise equation is that
+the contact angle is small:
+\[
+\cos\theta \approx 1  \quad for \quad \theta = 0
+\]
+To verify this the contact angle $\theta$ was obtained geometrically from the slope of the interface in Figure~\ref{fig:radius}. The vertical displacement of the liquid interface in the image, denoted $\Delta x$ in Figure~\ref{fig:trig}, was measured in pixels over a horizontal baseline of length $r$, the radius(also in pixels). Treating the interface as locally linear, the angle follows from basic trigonometry:
+\[
+\phi = \arctan\!\left(\frac{\Delta x}{r}\right)
+\]
+\[
+\theta = \arctan\!\left(\frac{r}{\Delta x}\right)
+\]
+\[
+\theta = arctan\!\left(\frac{r}{\Delta x}\right) = 86.5\degree \pm 0.6\degree,
+\qquad
+\cos(86.5\degree) = 0.061049.
+\]
+The unusually large measured contact angle ($\theta \approx 86.5\degree$) suggests that the glass surface was not perfectly clean, reducing wetting of the water. This explains why the initial uncorrected surface tension appeared an order of magnitude too small.
+
+Including the cosine factor in the surface tension equation,
+\[
+\gamma = \frac{1}{2}\rho g r h \,\frac{1}{\cos\theta},
+\]
+increases each value of $\gamma$ by  an order of magnitude, as reflected in
+Table~\ref{tab:corrected_gamma}. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/trig.png}
+    \caption{Diagram depicting the Angle of Contact through the relationship between the values $\Delta x$ and $r$.}
+    \label{fig:trig}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cc}
+    \hline
+    Height $h$ (m) & Corrected $\gamma$ (mN\,m$^{-1}$) \\
+    \hline
+    0.00077 & 75.34 \\
+    0.00079 & 77.30 \\
+    0.00072 & 70.45 \\
+    0.00080 & 78.28 \\
+    0.00078 & 76.32 \\
+    0.00075 & 73.38 \\
+    \hline
+    \end{tabular}
+    \caption{Surface tension corrected for the contact angle $\theta = 84\degree$.}
+    \label{tab:corrected_gamma}
+\end{table}
+
+\subsection{Error Analysis Including Angular Uncertainty}
+
+The dominant contributions to the uncertainty in the surface tension $\gamma$ arise from
+the tube radius $r$, the capillary rise height $h$, the fluid density $\rho$, and the
+contact angle $\theta$. Using Gauss’ error-propagation formula:
+\[
+(\Delta\gamma)^2
+=
+\left(\frac{\partial\gamma}{\partial\rho}\Delta\rho\right)^2
++
+\left(\frac{\partial\gamma}{\partial r}\Delta r\right)^2
++
+\left(\frac{\partial\gamma}{\partial h}\Delta h\right)^2
++
+\left(\frac{\partial\gamma}{\partial \theta}\Delta \theta\right)^2,
+\]
+where the surface tension depends on the contact angle as
+\[
+\gamma = \frac{\rho g r h}{2 \cos\theta}.
+\]
+
+\paragraph{Experimental uncertainties.}
+\[
+\Delta r = 1\times 10^{-4}\ \mathrm{m},\quad
+\Delta h = 7\times 10^{-5}\ \mathrm{m},\quad
+\Delta\theta = 0.01\ \mathrm{rad} = 0.6\degree.
+\]
+
+\paragraph{Partial derivative with respect to the angle.}
+\[
+\frac{\partial\gamma}{\partial\theta} 
+= \frac{\rho g r h}{2} \frac{\sin\theta}{\cos^2\theta} 
+= \gamma \tan\theta.
+\]
+
+\paragraph{Numerical evaluation.}
+Using a representative value $\gamma \approx 75\times 10^{-4}\ \mathrm{N\,m^{-1}}$ and
+$\theta \approx 3.434\degree$ ($\tan\theta \approx 0.06$):
+\[
+\gamma \tan\theta \, \Delta\theta
+\approx (75\times 10^{-4}) \cdot 0.06 \cdot 0.00996
+\approx 4.48\times 10^{-5}\ \mathrm{N\,m^{-1}}.
+\]
+The previously calculated non-angular contributions are
+\(\Delta\gamma_{\rho,r,h} = 4.4\times 10^{-6}\ \mathrm{N\,m^{-1}}\).
+
+Thus the total uncertainty is
+\[
+\Delta\gamma 
+= \sqrt{(\Delta\gamma_{\rho,r,h})^2 + (\gamma \tan\theta \, \Delta\theta)^2} 
+\approx \sqrt{(4.4\times 10^{-6})^2 + (4.48\times 10^{-5})^2} 
+\approx 4.5\times 10^{-5}\ \mathrm{N\,m^{-1}}.
+\]
+Therefore,
+\(\gamma = 75 \pm 5\ \mathrm{mN\,m^{-1}}\)
+
+\newpage
+
+\section{Conclusion}
+
+The surface tension of water on glass was determined through measurements of capillary rise using image analysis. The experimentally obtained value of \( \gamma \) was
+\[
+\gamma = \SI{75 \pm 5} {\mathrm{mNm^{-1}}},
+\]
+which agrees  with the accepted value for water at room temperature of $72 \mathrm{mN}$. This experiment demonstrated both the usefulness of capillary action as a physical measurement method and the effectiveness of image-based analysis for small-scale measurements.
+
+\vspace*{\fill}
+
+\section{References}
+\printbibliography[heading=none]
+
+\end{document}

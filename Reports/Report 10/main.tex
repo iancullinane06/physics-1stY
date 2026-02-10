@@ -1,0 +1,332 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{gensymb} 
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\geometry{top=1in, bottom=1.2in, left=1in, right=1in}
+\sisetup{
+  inter-unit-product = \cdot,
+  separate-uncertainty = true
+}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Experiment 10: Specific heat brass}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Determination of the Specific Heat Capacity of Brass Using Mechanical Work}}
+\author{
+Ian Cullinane – \textit{---------} \\
+Lab Partner: Dylan Murray \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{16 January 2026}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+\section{Abstract}
+
+The specific heat capacity of brass was determined by converting mechanical work into thermal energy using a rotating brass cone apparatus. Mechanical work was performed against friction by rotating a lubricated pair of brass cones while a mass suspended from a string wound around a drum was held stationary. Under these conditions, the mechanical work done was assumed to be fully converted into an increase in the internal energy of the brass system. The work input was calculated as $2\pi RmgN$, where $R$ is the drum radius, $m$ the suspended mass, and $N$ the number of rotations completed. The resulting temperature rise was measured using a digital temperature sensor. From the observed temperature change and the measured mass of brass, the specific heat capacity was calculated. The dominant uncertainty in the final result arose from the small temperature increase measured during the experiment.
+
+\newpage
+
+\section{Theory}
+
+The heat capacity $C$ of a body is defined as the amount of heat energy required to raise its temperature by one kelvin,
+\begin{equation}
+C = \frac{\Delta Q}{\Delta T}.
+\end{equation}
+For solid materials such as brass, the heat capacity may be treated as approximately constant over moderate temperature ranges \cite{mansfield_osullivan}.
+
+In this experiment, thermal energy is supplied to the brass by mechanical work done against friction. Two truncated brass cones are arranged such that one fits closely inside the other. When relative rotation occurs between the cones, friction converts mechanical work into internal energy, raising the temperature of the system.
+
+A string is wound around a circular drum of radius $R$ attached to the inner cone. The string passes over a smooth pulley and supports a mass $m$. During the experiment the drum is rotated manually at such a rate that the mass remains stationary. Under these conditions, the gravitational force on the mass is balanced by the frictional force transmitted through the string.
+
+After $N$ complete rotations, the equivalent vertical distance through which the mass would have fallen is
+\begin{equation}
+h = 2\pi R N.
+\end{equation}
+The mechanical work done is therefore
+\begin{equation}
+W = mgh = 2\pi RmgN.
+\end{equation}
+
+Assuming negligible heat loss during the experiment, the mechanical work done is equal to the increase in internal energy of the brass system,
+\begin{equation}
+\Delta U = 2\pi RmgN.
+\end{equation}
+
+If the temperature of the system increases from $T_1$ to $T_2$, the heat capacity of the system is
+\begin{equation}
+C = \frac{\Delta U}{\Delta T} = \frac{2\pi RmgN}{T_2 - T_1}.
+\label{eq:C}
+\end{equation}
+
+The specific heat capacity $c$ of brass is defined as the heat capacity per unit mass,
+\begin{equation}
+c = \frac{C}{M},
+\label{eq:c}
+\end{equation}
+where $M$ is the total mass of brass in the apparatus.
+
+\newpage
+
+\section{Procedure}
+
+The apparatus consisted of two truncated brass cones, which can be seen in Fig~\ref{fig:cone}, arranged concentrically, with the inner cone free to rotate inside the outer cone. The contacting surfaces were lubricated with a thin layer of petroleum jelly to ensure smooth and consistent frictional contact. A temperature sensor was inserted into a narrow hole drilled into the inner cone and connected to a computer for real-time temperature measurement.
+
+A circular wooden drum of known radius $R$ was rigidly attached to the inner cone as seen on the left in Fid~\ref{fig:apparatus}. A string wound around the drum passed over a smooth pulley and supported a mass $m$. Before commencing the experiment, the mass of the brass cones was measured using a digital balance.
+
+The handwheel attached to the apparatus was rotated smoothly such that the suspended mass remained approximately stationary, indicating that the frictional force balanced the gravitational force on the mass. The initial temperature $T_1$ and initial rotation counter reading $N_1$ were recorded before rotation began.
+
+The cones were then rotated continuously for between approximately 1600 rotations, producing a temperature increase of several degrees Celsius. The final temperature $T_2$ and final rotation counter reading $N_2$ were recorded immediately after rotation ceased and periodically throughout the experiment. The total number of rotations was calculated as $N = N_2 - N_1$.
+
+To estimate heat losses to the surroundings, the experiment was timed. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth, angle=-90]{images/Wheel.jpg}
+    \caption{Image of the wheel apparatus}
+    \label{fig:apparatus}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth, angle=-90]{images/Brass_cone.jpg}
+    \caption{Image of the brass cylinder}
+    \label{fig:cone}
+\end{figure}
+
+\newpage
+
+\section{Results}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+Quantity & Value \\
+\midrule
+Mass of brass, $M$ & $0.5457 \pm 0.00005~\si{kg}$ \\
+Suspended mass, $m$ & $0.110 ~\si{kg}$ \\
+Drum radius, $R$ & $0.126 \pm 0.0005~\si{m}$ \\
+Initial temperature, $T_1$ & $15.7 \pm 0.1~\si{\degree C}$ \\
+Final temperature, $T_2$ & $21.9 \pm 0.1~\si{\degree C}$ \\
+Number of rotations, $N$ & $1630 \pm 1$ \\
+\bottomrule
+\end{tabular}
+\caption{Measured quantities for the determination of the specific heat capacity of brass.}
+\label{tab:results}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{lllll}
+    \hline
+        Count N & Temperature T (K) & Work (J) & $\Delta T$ (K) & Energy (J) \\ \hline
+        6370 & 15.7 & 0 & 0 & 0 \\ 
+        6400 & 15.8 & 25.6 & 0.1 & 46.9 \\ 
+        6500 & 16.2 & 110.9 & 0.5 & 203.3 \\ 
+        6600 & 16.6 & 196.3 & 0.9 & 359.7 \\ 
+        6700 & 17.1 & 281.6 & 1.4 & 516.1 \\ 
+        6800 & 17.5 & 367.0 & 1.8 & 672.5 \\ 
+        6900 & 17.8 & 452.3 & 2.1 & 828.9 \\ 
+        7000 & 18.2 & 537.7 & 2.5 & 985.3 \\ 
+        7100 & 18.6 & 623.0 & 2.9 & 1141.7 \\ 
+        7200 & 19 & 708.3 & 3.3 & 1298.1 \\ 
+        7300 & 19.4 & 793.7 & 3.7 & 1454.4 \\ 
+        7400 & 19.8 & 879.0 & 4.1 & 1610.8 \\ 
+        7500 & 20.1 & 964.4 & 4.4 & 1767.2 \\ 
+        7600 & 20.5 & 1049.7 & 4.8 & 1923.6 \\ 
+        7700 & 20.8 & 1135.1 & 5.1 & 2080.0 \\ 
+        7800 & 21.2 & 1220.4 & 5.5 & 2236.4 \\ 
+        7900 & 21.6 & 1305.8 & 5.9 & 2392.8 \\ 
+        8000 & 21.9 & 1391.1 & 6.2 & 2549.2 \\ \hline
+    \end{tabular}
+    \caption{Intermediate measurements used to determine the heat capacity from the slope of energy}
+    \label{tab:measurements}
+\end{table}
+
+\newpage
+
+\section{Analysis}
+
+For an ideal conversion of mechanical work into thermal energy, the increase in
+internal energy of the brass system is related to the temperature rise by
+\[
+\Delta U = C\,\Delta T.
+\]
+Since the mechanical work done on the system is assumed to be fully converted into internal energy, we identify
+\[
+W = \Delta U.
+\]
+
+Therefore, a plot of cumulative mechanical work $W$ against temperature rise $\Delta T$ should be linear, with gradient equal to the heat capacity $C$ of the brass system:
+\[
+C = \frac{dW}{d(\Delta T)}.
+\]
+
+Using the intermediate values listed in Table~\ref{tab:measurements}, a graph of
+$W$ versus $\Delta T$ was constructed and fitted with a straight line using linear regression. The data was found to be well described by a linear model, confirming that the heat capacity remained approximately constant over the temperature range investigated.
+
+From the slope of the best-fit line as seen in Graph~\ref{fig:graph}, the heat capacity of the brass system was determined to be
+\[
+C = (219 \pm 1)~\si{J\,K^{-1}}.
+\]
+
+The specific heat capacity of brass was then obtained by dividing by the measured mass of brass:
+\[
+c = \frac{C}{M} = (401 \pm 2)~\si{J\,kg^{-1}\,K^{-1}}.
+\]
+Where the error originates from the regression.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Graph.png}
+    \caption{Image of the graph}
+    \label{fig:graph}
+\end{figure}
+
+\subsection{Error Analysis}
+
+The uncertainty in the specific heat capacity is dominated by temperature measurement and heat loss effects, while uncertainties associated with mechanical quantities are negligible.
+
+Mechanical errors;
+
+\[
+\frac{\Delta R}{R} = \frac{0.0005}{0.126} \approx 0.4\%, \qquad
+\frac{\Delta N}{N} = \frac{1}{1630} \approx 0.06\%.
+\]
+
+The total measured temperature rise was
+\[
+\Delta T = T_2 - T_1 = (21.9 - 15.7)~\si{^{\circ}C} = 6.2~\si{K}.
+\]
+With an uncertainty of $\pm 0.1~\si{K}$ associated with the initial and final values the uncertainty in the temperature rise is
+\[
+\Delta(\Delta T) = \sqrt{(0.1)^2 + (0.1)^2} = 0.14~\si{K}.
+\]
+The fractional uncertainty in $\Delta T$ is therefore
+\[
+\frac{\Delta(\Delta T)}{\Delta T} = \frac{0.14}{6.2} \approx 2.3\%.
+\]
+
+Since the heat capacity is obtained from the slope of the $W$ versus $\Delta T$
+graph,
+\[
+C = \frac{dW}{d(\Delta T)},
+\]
+this fractional uncertainty directly propagates into the uncertainty in $C$,
+
+\[
+\Delta C = 0.023 \times 220 \approx 5~\si{J\,K^{-1}},
+\qquad
+\Delta c = 0.23 \times 400 \approx 9~\si{J\,K^{-1}}.
+\]
+
+Overall, the uncertainty in the specific heat capacity is dominated by temperature measurement and heat-loss effects, with mechanical uncertainties contributing only a minor correction.
+
+\newpage
+
+\section{Discussion}
+
+The experimentally determined specific heat capacity of brass obtained from the slope of the mechanical work versus temperature rise graph was
+\[
+c_{\text{meas}} = (401 \pm 10)\,\si{J\,kg^{-1}\,K^{-1}},
+\]
+which is higher than the accepted literature value of approximately
+\[
+c_{\text{lit}} \approx 380\,\si{J\,kg^{-1}\,K^{-1}}
+\]
+\cite{callister_materials}. This systematic overestimation suggests that not all of the mechanical work performed against friction contributed to an increase in the internal energy of the brass.
+
+The dominant source of systematic error is heat loss to the surroundings during the heating process. Although the slope of the $W$–$\Delta T$ graph accurately captures the linear relationship between mechanical work and temperature rise, it implicitly includes energy that is dissipated to the environment and therefore does not contribute to heating the brass.
+
+To estimate the magnitude of this effect, the exposed area of the brass cones was approximated as a cylinder of radius $r = 6~\si{cm}$ and height $h = 2~\si{cm}$, giving an exposed surface area
+\[
+A = 2\pi r h + 2\pi r^2 \approx 3.0 \times 10^{-2}\,\si{m^2}.
+\]
+Using a representative natural convection heat transfer coefficient for air of
+\[
+h \approx 5\,\si{W\,m^{-2}\,K^{-1}}
+\]
+\cite{incropera_heat_transfer}, and noting that the brass experienced a total temperature rise of $6.2~\si{K}$ over a heating period of approximately $300~\si{s}$, the average temperature difference between the brass and its surroundings is estimated as
+\[
+\Delta T_{\text{avg}} \approx 3.1~\si{K}.
+\]
+The corresponding rate of heat loss is therefore
+\[
+P_{\text{loss}} = hA\Delta T_{\text{avg}} \approx 0.47~\si{W},
+\]
+which gives an estimated total energy loss of
+\[
+Q_{\text{loss}} \approx 0.47 \times 300 \approx 1.4 \times 10^2~\si{J}.
+\]
+
+From the measured number of rotations, the total mechanical work input during the experiment was
+\[
+W = 1386.8~\si{J}.
+\]
+Accounting for the estimated heat loss, the effective thermal energy increase of the brass is therefore
+\[
+Q_{\text{thermal}} = W - Q_{\text{loss}} \approx 1247~\si{J}.
+\]
+
+Rather than modifying the temperature data or the regression itself, the heat-loss correction is applied to the total energy input while retaining the slope-based determination of the heat capacity. The corrected heat capacity is thus
+\[
+C_{\text{corr}} = \frac{W - Q_{\text{loss}}}{\Delta T},
+\]
+which yields a corrected specific heat capacity
+\[
+c_{\text{corr}} = \frac{C_{\text{corr}}}{M}
+\approx (370 \pm 10)\,\si{J\,kg^{-1}\,K^{-1}}.
+\]
+
+Given the approximations involved in estimating convective heat transfer, this correction should be regarded as an order-of-magnitude adjustment rather than a precise refinement. Nevertheless, it demonstrates that heat losses of a physically reasonable size are sufficient to account for the discrepancy between the measured and accepted values, and that the experimental result is consistent with the literature once systematic losses are taken into account.
+
+Care was taken to ensure that the suspended mass remained stationary throughout the experiment, ensuring that no significant kinetic energy was stored in the system. This supports the assumption that the measured mechanical work was dissipated primarily through frictional heating. Any appreciable motion of the mass would have reduced the effective work input and led to an underestimation of the specific heat capacity.
+
+Overall, the observed discrepancy is consistent with unavoidable heat losses and the small temperature rise achieved, rather than a breakdown of the assumption that mechanical work is converted into thermal energy.
+
+\newpage
+
+\section{Conclusion}
+
+The specific heat capacity of brass was determined using a mechanical work method based on frictional heating in a rotating cone apparatus. Analysis of the linear relationship between cumulative mechanical work and temperature rise yielded an initial value of
+\[
+c_{\text{meas}} = (401 \pm 10)\,\si{J\,kg^{-1}\,K^{-1}}.
+\]
+
+A systematic overestimation relative to the accepted value was observed and attributed primarily to heat losses to the surroundings during the heating process. An order-of-magnitude estimate of convective heat loss allowed the mechanical energy input to be corrected while preserving the slope-based determination of the heat capacity. This yielded a corrected value of
+\[
+c_{\text{corr}} = (370 \pm 10)\,\si{J\,kg^{-1}\,K^{-1}},
+\]
+which is consistent with the accepted literature value for brass within experimental uncertainty.
+
+The principal limitation of the experiment was the time taken to heat the brass cones due it's experimental nature, this created a large heat loss over time. Improved thermal insulation, shorter heating times, or a larger applied torque would reduce the relative impact of systematic losses and lead to a more precise determination of the specific heat capacity.
+
+\newpage
+
+\section{Bibliography}
+\printbibliography[heading=none]
+
+\end{document}

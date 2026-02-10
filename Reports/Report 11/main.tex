@@ -1,0 +1,300 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{gensymb}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\geometry{top=1in, bottom=1.2in, left=1in, right=1in}
+\sisetup{
+  inter-unit-product = \cdot,
+  separate-uncertainty = true
+}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Experiment 2: Magnetic Permeability of Air}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Determination of the Magnetic Permeability of Air}}
+\author{
+Ian Cullinane – \textit{---------} \\
+Lab Partner: Dylan Murray \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{23 January 2026}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+\section{Abstract}
+
+The magnetic permeability of air was determined by measuring the force between two parallel current-carrying conductors using a sensitive current balance. When equal currents flow in opposite directions through the wires, a repulsive magnetic force is produced. This force was measured indirectly as an apparent mass change on a digital balance and related to the current squared. By plotting the magnetic force as a function of $I^2$ and determining the gradient of the resulting linear relationship, a value for the magnetic permeability of free space $\mu_0$ was obtained. The experimentally determined value was found to be consistent with the accepted value within the expected experimental uncertainty of approximately 8.5\%.
+
+\newpage
+
+\section{Theory}
+
+A current-carrying conductor produces a magnetic field in the surrounding space. According to Ampère’s law, “The line integral of the magnetic field \(\mathbf{B}\) around any closed path is equal to \(\mu_0\) times the total current enclosed by the path” \cite{griffiths2017introduction}. For a long, straight wire carrying a current \(I_1\), the magnitude of the magnetic field at a distance \(d\) from the wire is given by
+\begin{equation}
+B = \frac{\mu_0 I_1}{2\pi d}.
+\label{eq:B}
+\end{equation}
+
+If a second parallel wire of length \(L\) carries a current \(I_2\) and is placed in this magnetic field, it experiences a magnetic force. As Halliday et al. state, “A current-carrying wire in a magnetic field experiences a force equal to the product of the current, the length of the wire in the field, and the magnetic flux density, perpendicular to the wire” \cite{halliday2013fundamentals}. Therefore, the force on the second wire is
+\begin{equation}
+F = B I_2 L \sin\theta.
+\end{equation}
+Since the magnetic field is perpendicular to the current (\(\theta = 90^\circ\)), \(\sin\theta = 1\), giving
+\begin{equation}
+F = B I_2 L.
+\label{eq:F}
+\end{equation}
+
+Substituting Eq.~\ref{eq:B} into Eq.~\ref{eq:F} yields
+\begin{equation}
+F = \frac{\mu_0 I_1 I_2 L}{2\pi d}.
+\label{eq:Fgeneral}
+\end{equation}
+
+In this experiment, the two wires are connected in series so the currents are equal in magnitude, \(I_1 = I_2 = I\). Equation~\ref{eq:Fgeneral} therefore reduces to
+\begin{equation}
+F = \frac{\mu_0 L}{2\pi d} I^2.
+\label{eq:Fsimple}
+\end{equation}
+
+This expression predicts that the magnetic force between the wires is proportional to the square of the current. Consequently, a plot of \(F\) against \(I^2\) should be linear, with gradient
+\begin{equation}
+m = \frac{\mu_0 L}{2\pi d}.
+\label{eq:slope}
+\end{equation}
+From the measured gradient and known values of \(L\) and \(d\), the magnetic permeability of air may be determined, as demonstrated in classical electromagnetism experiments \cite{griffiths2017introduction}.
+
+
+\newpage
+
+\section{Procedure}
+
+The experimental apparatus consisted of a sensitive current balance, shown schematically in Fig.~\ref{fig:apparatus}. A movable horizontal wire |CD| was suspended above a fixed parallel wire |AB| and free to pivot about a central support. The two wires were connected in series to a DC power supply via a rheostat and an ammeter, allowing the current to be varied smoothly up to approximately \SI{12}{A}.
+
+The direction of current in the upper movable wire was opposite to that in the fixed lower wire, resulting in a repulsive magnetic force between them. This upward force caused a torque about the pivot, producing a downward force on a digital mass balance located on the opposite side of the pivot. Due to the geometry of the lever arm, the force measured by the balance was twice the magnetic force acting between the wires.
+
+The current was increased in steps from approximately \SI{2}{A} to \SI{10}{A}. At each current value, the apparent mass change on the digital balance was recorded once the system had stabilised. This proved tricky due the low number of significant figures on the mass balance and so measurements were adjusted accordingly.
+
+Care was taken to ensure that the wires did not come into contact and that the apparatus remained balanced throughout the experiment.
+
+The effective interaction length $L$ of the wires was measured using a meter ruler. The separation $d$ between the centres of the two wires was determined using a digital microscope and pixel calibration technique. Both measurements can be seen in blue in Fig.~\ref{fig:apparatus}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Apparatus.jpg}
+    \caption{Current balance apparatus used to measure the magnetic force between two parallel conductors.}
+    \label{fig:apparatus}
+\end{figure}
+
+\newpage
+
+\section{Results}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lc}
+    \toprule
+        Quantity & Value \\
+        \midrule
+        Interaction length, $L$ & $0.262 \pm 0.001~\si{m}$ \\
+        Wire diameter, $c$ & $3.4\pm 0.1~\si{mm}$ \\
+        Gravitational acceleration, $g$ & $9.81~\si{m\,s^{-2}}$ \\
+    \bottomrule
+    \end{tabular}
+    \caption{Measured geometric quantities used in the determination of $\mu$.}
+    \label{tab:geom}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{llllll}
+    \hline
+        Mass & F & I & I\^2 & separation & $\mu$ \\ \hline
+        0.00006 & 0.0002646 & 5.8 & 33.64 & 0.004133279 & 7.79663E-07 \\ 
+        0.00007 & 0.000343 & 6.2 & 38.44 & 0.004193182 & 8.9729E-07 \\ 
+        0.00008 & 0.000392 & 6.8 & 46.24 & 0.004253084 & 8.64671E-07 \\ 
+        0.00009 & 0.000441 & 7 & 49 & 0.004312987 & 9.30892E-07 \\ 
+        0.00013 & 0.000637 & 7.9 & 62.41 & 0.00437289 & 1.07037E-06 \\ 
+        0.00017 & 0.000833 & 9.05 & 81.9025 & 0.00437289 & 1.06658E-06 \\ 
+        0.00021 & 0.001029 & 10 & 100 & 0.00437289 & 1.0791E-06 \\ 
+        0.00025 & 0.001225 & 11 & 121 & 0.004432792 & 1.07623E-06 \\ 
+        0.0003 & 0.00147 & 12 & 144 & 0.004492695 & 1.09987E-06 \\ \hline
+    \end{tabular}
+    \caption{Measured mass readings and corresponding forces and currents.}
+    \label{tab:data}
+\end{table}
+
+\newpage
+
+\section{Analysis}
+
+The magnetic force between the wires was obtained from the mass reading on the digital balance using
+\begin{equation}
+F = \frac{1}{2} m g,
+\end{equation}
+where the factor of $\frac{1}{2}$ accounts for the lever arm geometry of the balance.
+
+A graph of magnetic force $F$ versus current squared $I^2$ was plotted using linear regression. The data was found to follow a linear relationship, in agreement with Eq.~\ref{eq:Fsimple}. From the slope of the best-fit line,
+\begin{equation}
+m = (1.09 \pm 0.02)\times10^{-5}~\si{N\,A^{-2}},
+\end{equation}
+the magnetic permeability of air was calculated using Eq.~\ref{eq:slope}:
+\begin{equation}
+\mu_0 = \frac{2\pi d m}{L}.
+\end{equation}
+
+Substituting the measured values yields
+\begin{equation}
+\mu_0 = (1.15 \pm 0.02)\times10^{-6}~\si{N\,A^{-2}}.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Chart.png}
+    \caption{Magnetic force $F$ plotted as a function of $I^2$. The solid line represents the linear fit to the data.}
+    \label{fig:graph}
+\end{figure}
+
+\section{Error Analysis}
+
+The uncertainty in the experimentally determined magnetic permeability arises primarily from three sources: the slope of the $F$ versus $I^2$ plot, the measured separation of the wires $d$, and the measured interaction length $L$.
+
+\subsection{Uncertainty in Wire Separation}
+
+The wire separation $d$ was measured multiple times using a digital microscope and pixel calibration. The measured values in meters are mentioned in Table~\ref{tab:data}.
+
+The mean separation is
+\begin{equation}
+\bar{d} = 0.004409~\si{m}.
+\end{equation}
+
+The standard deviation, representing the random uncertainty, is
+\begin{equation}
+\sigma_d = 1.15\times10^{-4}~\si{m}.
+\end{equation}
+
+The relative uncertainty in $d$ is therefore
+\begin{equation}
+\frac{\Delta d}{d} \approx \frac{1.15\times10^{-4}}{0.004326} \approx 0.027 \quad (2.7\%).
+\end{equation}
+
+\subsection{Uncertainty in Slope}
+
+From the linear regression of $F$ versus $I^2$, the slope is
+\[
+m = (1.09 \pm 0.02)\times10^{-5}~\si{N\,A^{-2}}.
+\]
+
+The relative uncertainty in the slope is
+\begin{equation}
+\frac{\Delta m}{m} \approx \frac{0.02}{1.09} \approx 0.0183 \quad (1.8\%).
+\end{equation}
+
+\subsection{Uncertainty in Interaction Length}
+
+The wire interaction length $L$ was measured as $0.262 \pm 0.001~\si{m}$, giving a relative uncertainty
+\begin{equation}
+\frac{\Delta L}{L} = \frac{0.001}{0.262} \approx 0.0038 \quad (0.38\%).
+\end{equation}
+
+\subsection{Propagation to Magnetic Permeability}
+
+The magnetic permeability is calculated from
+\begin{equation}
+\mu_0 = \frac{2 \pi d m}{L}.
+\end{equation}
+
+Assuming $d$, $m$, and $L$ are independent, the fractional uncertainty in $\mu_0$ is obtained by standard error propagation:
+\begin{equation}
+\frac{\Delta \mu_0}{\mu_0} \approx \frac{\Delta m}{m} + \frac{\Delta d}{d} + \frac{\Delta L}{L}.
+\end{equation}
+
+Substituting the measured relative uncertainties:
+\begin{equation}
+\frac{\Delta \mu_0}{\mu_0} \approx 0.0183 + 0.027 + 0.0038 \approx 0.0491 \quad (\sim 4.9\%).
+\end{equation}
+
+The absolute uncertainty in $\mu_0$ is then
+\begin{equation}
+\Delta \mu_0 = 0.0491 \times 1.15 \times 10^{-6} \approx 5.64 \times 10^{-8}~\si{N\,A^{-2}}.
+\end{equation}
+
+Thus, the magnetic permeability of air with uncertainty is
+\begin{equation}
+\boxed{\mu_0 = (1.15 \pm 0.06) \times 10^{-6}~\si{N\,A^{-2}}.}
+\end{equation}
+
+This explicit calculation shows that the dominant contributions to the uncertainty come from the wire separation and the slope of the $F$ versus $I^2$ plot, while the contribution from $L$ is negligible.
+
+\newpage
+
+\section{Discussion}
+
+The experimentally determined value of the magnetic permeability of air,
+\[
+\mu_0 = (1.15 \pm 0.06)\times10^{-6}~\si{N\,A^{-2}},
+\]
+can be compared with the accepted literature value
+\[
+\mu_0^{\text{lit}} = 4\pi \times 10^{-7} \approx 1.2566\times10^{-6}~\si{N\,A^{-2}}.
+\]
+
+The percent difference between the experimental and accepted values is
+\[
+\frac{|\mu_0 - \mu_0^{\text{lit}}|}{\mu_0^{\text{lit}}} \times 100\% \approx \frac{|1.15 - 1.2566|}{1.2566} \times 100\% \approx 8.5\%.
+\]
+
+This discrepancy is within the expected experimental uncertainty of roughly 10\%, indicating reasonable agreement with theory.  
+
+To further illustrate, an experimental estimate of \(\pi\) can be obtained by rearranging
+\[
+\mu_0 = 4 \pi \times 10^{-7}~\si{N\,A^{-2}} \quad \Rightarrow \quad \pi_\text{exp} = \frac{\mu_0}{4\times10^{-7}}.
+\]
+Substituting the measured value of \(\mu_0\) gives
+\[
+\pi_\text{exp} = \frac{1.15\times10^{-6}}{4\times10^{-7}} \approx 2.875,
+\]
+which is lower than the true value \(\pi \approx 3.1416\). This difference highlights the cumulative effect of experimental uncertainties.
+
+The primary sources of error in this experiment stem from several interrelated factors. The magnetic forces measured were extremely small, on the order of milli-Newtons, making the system highly sensitive to vibrations, air currents, and the limited resolution of the digital balance. In particular, the balance’s discrete readings and low number of significant figures introduced noticeable uncertainty in the force measurement. Errors in determining the wire separation $d$ were also significant, as even small deviations are directly amplified in the calculation of $\mu_0$. Additionally, finite wire length effects and imperfect alignment of the wires can reduce the measured force compared to the ideal theoretical value, while slight inaccuracies in the current measurement propagate through $I^2$, affecting the slope of the $F$ versus $I^2$ relationship. Collectively, these factors contribute to the observed discrepancy between the experimental and accepted values of the magnetic permeability of air.
+
+Despite these sources of error, the experiment successfully demonstrates the linear relationship between magnetic force and the square of the current, in agreement with Ampère’s law, and provides a direct measurement of the magnetic permeability of air. Improvements in balance sensitivity, vibration isolation, and wire alignment could further reduce the discrepancy and produce a more accurate experimental value.
+
+\newpage
+
+\section{Conclusion}
+
+The magnetic permeability of air was determined by measuring the repulsive force between two parallel current-carrying wires using a current balance. A linear relationship between magnetic force and the square of the current was observed, in agreement with theoretical predictions. From the slope of this relationship, a value of
+\[
+\mu_0 = (1.15 \pm 0.13)\times10^{-6}~\si{N\,A^{-2}}
+\]
+was obtained, consistent with the accepted value within 8.5\%. The experiment successfully demonstrated the fundamental electromagnetic interaction underlying the definition of the ampere and provided a direct experimental measurement of a fundamental physical constant.
+
+\newpage
+
+\section{Bibliography}
+\printbibliography[heading=none]
+
+\end{document}

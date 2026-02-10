@@ -1,0 +1,396 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\geometry{top=1in, bottom=1.2in, left=1in, right=1in}
+\sisetup{separate-uncertainty=true}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Experiment 6: Helical Spring Oscillation}
+
+\title{\textbf{Investigation of the Motion of a Mass Attached to a Helical Spring}}
+\author{
+Ian Cullinane – \textit{---------} \\[0.5em]
+Lab Partner: Dylan Murray \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{31 October 2025}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+\section{Abstract}
+The objective of this experiment was to investigate the motion of a mass attached to a helical spring and to verify that the oscillatory motion obeys the principles of \textit{Simple Harmonic Motion} (SHM). The angular frequency of oscillation, \(\omega\), was determined for a range of masses using an ultrasonic motion sensor and data-analysis software (Logger Pro and OriginPro). From a plot of mass (\(M\)) versus the reciprocal of the squared angular frequency (\(1/\omega^2\)), the spring constant (\(k\)) was determined.
+
+A secondary aim was to investigate the effect of damping on the oscillations by introducing air resistance using a metallic disc, and to determine the decay constant (\(t_0\)) describing the rate of amplitude reduction. The experimental results confirmed that the period of oscillation increases with mass according to \(T = 2\pi \sqrt{M/k}\), and that damping produces an exponential decay of amplitude consistent with the relation \(y = A e^{-t/t_0} \sin(\omega t + \phi)\). The measured values of \(k\) and \(t_0\) were in close agreement with theoretical expectations.
+
+\newpage
+\section{Theory}
+
+\subsection{Simple Harmonic Motion}
+When a mass \(M\) is suspended vertically from a spring of spring constant \(k\), it stretches until the restoring force balances the weight:
+\[
+k y_0 = M g,
+\]
+where \(y_0\) is the equilibrium extension. If the mass is displaced further by a small amount \(y\) and released, the net restoring force on the mass is
+\[
+F = -k \Delta y.
+\]
+Applying Newton’s second law gives
+\[
+M \frac{d^2y}{dt^2} = -k \Delta y,
+\]
+or equivalently,
+\[
+\frac{d^2y}{dt^2} + \frac{k}{M} \Delta y = 0.
+\]
+Being a linear homogenous differential equation this has the general solution;
+\[
+\Delta y = A \sin(\omega t + \phi),
+\]
+where \(A\) is the amplitude, \(\phi\) the phase constant, and the angular frequency is given by
+\[
+\omega = \sqrt{\frac{k}{M}}.
+\]
+The corresponding period of oscillation is therefore
+\begin{equation}
+T = 2\pi \sqrt{\frac{M}{k}}.
+\label{eq:period}
+\end{equation}\cite{halliday2014fundamentals}
+
+\subsection{Determination of Spring Constant}
+By rearranging the angular frequency relationship in Equation~\ref{eq:period}:
+\[
+\frac{T}{2\pi} = \sqrt{\frac{M}{k}}
+\]
+\[
+\omega^2 = \frac{M}{k}
+\]
+\[
+M = \frac{k}{\omega^2},
+\]
+we can see that a graph of \(M\) versus \(1/\omega^2\) should yield a straight line through the origin, whose slope equals the spring constant \(k\).
+
+\subsection{Damped Harmonic Motion}
+When energy is dissipated (e.g. due to air resistance), the amplitude of oscillation decreases with time. The displacement is then described by
+\begin{equation}
+y = A e^{-t/t_0} \sin(\omega t + \phi),
+\label{eq:damped}
+\end{equation}
+where \(t_0\) is the decay constant representing the time taken for the amplitude to reduce to \(A/e\) of its original value. The motion remains periodic, but the peaks in displacement follow an exponential decay envelope as seen in Figure~\ref{fig:damping-drawing}.\cite{halliday2014fundamentals}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Damping.jpg}
+    \caption{Damped sine wave against time}
+    \label{fig:damping-drawing}
+\end{figure}
+
+\newpage
+\section{Procedure}
+
+\subsection{Method: Simple Harmonic Motion}
+The spring was attached securely to a support and the motion sensor positioned directly below the mass (as shown in Figure~\ref{fig:apparatus}). 
+The mass was displaced downward by approximately 4-5\,cm and released from rest to begin oscillating vertically.
+LoggerPro\cite{loggerpro} recorded a graph of displacement (\(y\)) versus time (\(t\)).
+The data was exported to OriginPro\cite{originpro} as seen in Figure~\ref{fig:fitting}, where the function
+    \[
+    y = A \sin(w t + \phi)
+    \]
+was fitted to determine \(w\) for each mass and then $\omega$ through the relationship;
+\[ \omega = \pi/w\]
+The process was repeated for several different masses.
+A graph of \(M\) versus \(1/\omega^2\) was plotted to determine the spring constant \(k\).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Apparatus.jpg}
+    \caption{Apparatus used to study the oscillation of a mass on a helical spring.}
+    \label{fig:apparatus}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Fit.png}
+    \caption{Fitted data using a sine wave in OriginPro}
+    \label{fig:fitting}
+\end{figure}
+
+\subsection{Method: Damped Motion}
+To study damping, the same procedure was repeated with a circular metal disc of similar mass to two previous masses but of larger surface area attached in place of two of the masses. This increased air resistance, introducing measurable damping. The motion data was again fitted in OriginPro using the “SineDamp” model as seen in Figure~\ref{fig:fitting-damped}:
+\[
+y = A e^{-t/t_0} \sin(w t + \phi),
+\]
+allowing both the decay constant \(t_0\) and angular frequency \(\omega\) to be extracted as seen previous in Figure~\ref{fig:fitting}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Damped_decay.png}
+    \caption{Exponential decay of amplitude for damped oscillations.}
+    \label{fig:fitting-damped}
+\end{figure}
+
+\clearpage
+\section{Observations}
+
+Table~\ref{tab:observations} summarises the measured angular frequencies and their corresponding masses. Each data point was obtained by fitting a sine function in OriginPro to the Logger Pro data. The uncertainty in frequency was estimated from the fits.
+
+Table~\ref{tab:damped_observation} presents the measurements for the damped system, including the recorded $t_0$ values.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{cccccc}
+\hline
+\textbf{Masses} & \textbf{Mass} & \textbf{w} & \textbf{$\omega$} & \textbf{$1/\omega^2$} & \textbf{k} \\
+\hline
+3 & $ 0.2017 $ & $ 0.28715 \pm 0.00002 $ & $10.941$ & $ 0.008354 $ & $ 24.1428$ \\
+3 & $ 0.2017 $ & $ 0.2886 \pm 0.0004 $ & $10.883$ & $ 0.008442 $ & $ 23.8929$ \\
+3 & $ 0.2017 $ & $ 0.2877 \pm 0.0004 $ & $10.918$ & $ 0.008389 $ & $ 24.0439$ \\
+4 & $ 0.2524 $ & $ 0.32042 \pm 0.00006 $ & $9.8046$ & $ 0.010403 $ & $ 24.2633$ \\
+4 & $ 0.2524 $ & $ 0.3208 \pm 0.0002 $ & $9.7930$ & $ 0.010427 $ & $ 24.2059$ \\
+4 & $ 0.2524 $ & $ 0.32055 \pm 0.00005 $ & $9.8006$ & $ 0.010411 $ & $ 24.2433$ \\
+5 & $ 0.3030 $ & $ 0.35035 \pm 0.0001 $ & $8.9670$ & $ 0.012437 $ & $ 24.3634$ \\
+5 & $ 0.3030 $ & $ 0.35011 \pm 0.00003 $ & $8.9732$ & $ 0.012420 $ & $ 24.3968$ \\
+5 & $ 0.3030 $ & $ 0.35 \pm 0.00003 $ & $8.9760$ & $ 0.012412 $ & $ 24.4122$ \\
+6 & $ 0.3536 $ & $ 0.37736 \pm 0.0001 $ & $8.3252$ & $ 0.014428 $ & $ 24.5076$ \\
+6 & $ 0.3536 $ & $ 0.37718 \pm 0.0002 $ & $8.3292$ & $ 0.014414 $ & $ 24.5310$ \\
+6 & $ 0.3536 $ & $ 0.37702 \pm 0.00007 $ & $8.3327$ & $ 0.014402 $ & $ 24.5518$ \\
+7 & $ 0.4038 $ & $ 0.4021 \pm 0.0003 $ & $7.8130$ & $ 0.016382 $ & $ 24.6489$ \\
+7 & $ 0.4038 $ & $ 0.40223 \pm 0.0001 $ & $7.8104$ & $ 0.016393 $ & $ 24.6330$ \\
+7 & $ 0.4038 $ & $ 0.40157 \pm 0.00009 $ & $7.8233$ & $ 0.016339 $ & $ 24.7140$ \\
+\hline
+\end{tabular}
+\caption{Experimental data showing Masses, Angular Frequencies, and Spring Constants.}
+\label{tab:observations}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ccccccc}
+\hline
+\textbf{Masses} & \textbf{Mass} & \textbf{w} & \textbf{$\omega$} & \textbf{$1/\omega^2$} & \textbf{$t_0$} & \textbf{$t_0$ error} \\
+\hline
+3 & $ 0.3061 $ & $ 0.3566 \pm  0.0001 $ & $ 8.8096 $ & $ 0.012885 $ & $ 11.3 $ & $0.3 $ \\
+3 & $ 0.3061 $ & $ 0.3574 \pm  0.0001 $ & $ 8.7894 $ & $ 0.012944 $ & $ 10.4 $ & $0.4 $ \\
+3 & $ 0.3061 $ & $ 0.3572 \pm  0.0001 $ & $ 8.7953 $ & $ 0.012927 $ & $ 9.3 $ & $0.3 $ \\
+4 & $ 0.3569 $ & $ 0.3832  \pm  0.0003 $ & $ 8.1983 $ & $ 0.014878 $ & $ 12.8 $ & $0.1 $ \\
+4 & $ 0.3569 $ & $ 0.3843 \pm  0.0001 $ & $ 8.1742 $ & $ 0.014966 $ & $ 14.0 $ & $0.4 $ \\
+4 & $ 0.3569 $ & $ 0.3846  \pm  0.00007 $ & $ 8.1685 $ & $ 0.014987 $ & $ 11.9 $ & $0.2 $ \\
+5 & $ 0.4075 $ & $ 0.4083  \pm  0.00002 $ & $ 7.6943 $ & $ 0.016891 $ & $ 12.67 $ & $0.06 $ \\
+5 & $ 0.4075 $ & $ 0.40824 \pm  0.00003 $ & $ 7.6955 $ & $ 0.016886 $ & $ 13.14 $ & $0.08 $ \\
+5 & $ 0.4075 $ & $ 0.40836 \pm  0.00006 $ & $ 7.6932 $ & $ 0.016896 $ & $ 12.8 $ & $0.2 $ \\
+\hline
+\end{tabular}
+\caption{Experimental data showing Masses, Angular Frequencies, and Oscillation Periods.}
+\label{tab:damped_observation}
+\end{table}
+\newpage
+
+\section{Calculations}
+
+\subsection{Determination of the spring constant}
+
+From the relation
+\[
+M=\frac{k}{\omega^2},
+\]
+a plot of \(M\) versus \(1/\omega^2\) is linear with slope \(k\). A linear fit (Figure~\ref{fig:Graph}) gives
+\[
+k = 25.3\ \mathrm{N\,m^{-1}}.
+\]
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Graph.jpg}
+    \caption{Graph of \(M\) vs \(1/\omega^2\) showing linear fit. The slope gives the spring constant \(k\).}
+    \label{fig:Graph}
+\end{figure}
+A simple estimate of the uncertainty was made by comparing the steepest and shallowest possible slopes(found through the propagation of error) of the fitted line:
+\[
+\epsilon_{\text{range}}=\frac{1}{2}(k_{\max}-k_{\min})
+=\frac{1}{2}(25.368 - 25.177)
+= 0.096\ \mathrm{N\,m^{-1}} \approx 0.10\ \mathrm{N\,m^{-1}}.
+\]
+This gives a quick approximation of the potential spread in the slope, though it does not account for statistical weighting of the data.
+
+\paragraph{Least-Squares Determination.}
+A more rigorous value for \(k\) and its uncertainty was obtained using the least-squares regression equation \cite{bevington2003data}
+\[
+M = kx + b, \qquad \text{where } x = \frac{1}{\omega^2},
+\]
+with \(k\) representing the slope (spring constant) and \(b\) the intercept.  
+
+The statistical uncertainty in \(k\) is given by
+\[
+\sigma_k = \frac{s}{\sqrt{\sum_i (x_i - \bar{x})^2}},
+\]
+where
+\[
+s^2 = \frac{1}{N-2} \sum_i \big(y_i - (k x_i + b)\big)^2,
+\]
+is the variance of the residuals and \(N\) is the number of data points.
+
+Here:
+\begin{itemize}
+    \item \(x_i = 1/\omega_i^2\)
+    \item \(y_i = M_i\)
+    \item \(\bar{x}\) is the mean of the \(x_i\)
+    \item \(s\) (the \emph{standard error of the regression}) measures the scatter of data around the best-fit line.
+\end{itemize}
+
+Using the experimental dataset, the best-fit parameters were obtained as
+\[
+k = 25.33~\mathrm{N\,m^{-1}}, \qquad \sigma_k = 0.07~\mathrm{N\,m^{-1}}.
+\]
+
+\paragraph{Final Result.}
+Adopting the higher derived uncertainty, the spring constant is therefore:
+\[
+\boxed{k = (25.3 \pm 0.1)\,\mathrm{N\,m^{-1}}.}
+\]
+
+The close agreement between the range-based and least-squares methods, along with the small uncertainty, confirms the strong linear relationship between \(M\) and \(1/\omega^2\) and indicates minimal systematic error in the measurements.
+
+\newpage
+
+\section{Analysis of Damping}
+
+\subsection{Viscous and Quadratic Damping}
+In the presence of air resistance, the total resistive force on a moving body can often be approximated by either:
+\[
+F_d = -c v \quad \text{(linear viscous damping)},
+\]
+or, when inertial (form) drag dominates,
+\[
+F_d = -\tfrac{1}{2} \rho C_d A v^2,
+\]
+where $\rho$ is the air density, $C_d$ the drag coefficient, and $A$ the projected cross-sectional area.  \cite{white2011fluid}
+
+For small-amplitude oscillations, the quadratic form can be linearised about a characteristic velocity $v_{\mathrm{char}} \approx A_{\mathrm{osc}}\omega$, giving an effective damping coefficient:
+\begin{equation}
+c_{\mathrm{eff}} \approx \tfrac{1}{2}\rho C_d A_{\mathrm{disk}} v_{\mathrm{char}} = \tfrac{1}{2}\rho C_d A_{\mathrm{disk}} A_{\mathrm{osc}}\omega.
+\label{eq:c_eff}
+\end{equation}
+
+\subsection{Relating Damping Coefficient to Decay Constant}
+For linear damping, the governing equation of motion is:
+\[
+m\ddot{y} + c\dot{y} + ky = 0,
+\]
+whose solution envelope is an exponential decay of the form
+\[
+A(t) = A_0 e^{-ct/(2m)}.
+\]
+The decay constant, defined experimentally as the time for the amplitude to decrease to $A/e$ as seen in Figure~\ref{fig:damping-drawing}, satisfies
+\begin{equation}
+t_0 = \frac{2m}{c}.
+\label{eq:t0}
+\end{equation}
+
+\subsection{Predicted and Measured Damping Constants}
+Using the approximate parameters:
+\begin{itemize}
+    \item $\rho = 1.225\,\mathrm{kg/m^3}$ (air density),
+    \item $C_d = 1.28$ (flat disk at low Reynolds number),
+    \item $d = 0.123\,\mathrm{m}$,  $A_{\mathrm{disk}} = \pi (d/2)^2 = 0.0119\,\mathrm{m^2}$,
+    \item $A_{\mathrm{osc}} \approx 0.045\,\mathrm{m}$,
+\end{itemize}
+and the experimentally determined $\omega$ values from Table~\ref{tab:damped_observation}, the predicted $c_{\mathrm{eff}}$ and corresponding $t_{0,\mathrm{pred}}$ were computed using Equations~\ref{eq:c_eff} and \ref{eq:t0}.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Mass (kg)} & \(\omega\,(\mathrm{rad/s})\) & \(v_{\mathrm{char}}\) (m/s) & \(c_{\mathrm{eff}}\) (kg/s) & \(t_{0,\mathrm{pred}}\) (s) & \(t_{0,\mathrm{meas}}\) (s) & \(c_{\mathrm{meas}}\) (kg/s) \\
+\midrule
+$0.306$ & $8.80$ & $0.396$ & $0.03548$ & $8.8 \pm 0.3$& $10 \pm 2$& $0.03 \pm 0.003$\\
+$0.357$ & $8.18$ & $0.368$ & $0.03216$ & $11.1 \pm 0.04$& $13 \pm 2$& $0.028 \pm 0.002$\\
+$0.408$ & $7.69$ & $0.346$ & $0.03024$ & $12.476 \pm .004$& $12.8 \pm 0.5$& $0.317 \pm 0.0006$\\
+\bottomrule
+\end{tabular}
+\caption{Comparison of measured and predicted damping coefficients and decay times.}
+\label{tab:damping_compare}
+\end{table}
+\subsection{Graphical Analysis}
+
+A plot of the experimentally measured and theoretically predicted decay constants (\(t_0\)) against mass is shown in Figure~\ref{fig:t0_vs_mass}. The data reveal a clear linear trend, indicating that the decay constant increases proportionally with mass. 
+
+Fitting a straight line of the form
+\[
+t_0 = \alpha M + \beta
+\]
+yields a slope of approximately \(\alpha = 25~\mathrm{s\,kg^{-1}}\), indicating that for every additional kilogram of attached mass, the decay constant increases by roughly 25 seconds. The intercept, \(\beta = 3.1~\mathrm{s}\), lies within the range of experimental uncertainty and suggests a small offset that may arise from systematic effects such as residual drag from the spring or sensor delay.
+
+This linear relationship is consistent with Equation~\ref{eq:t0}, \(t_0 = 2m/c\), since \(t_0\) is directly proportional to mass when the damping coefficient \(c\) remains approximately constant. Physically, this indicates that heavier masses experience slower amplitude decay because their greater inertia reduces the fractional effect of the resistive force.
+
+The measured gradient provides an experimental means of estimating the effective damping coefficient:
+\[
+c = \frac{2}{\alpha} = \frac{2}{25}\ \mathrm{s/kg} \approx 0.08\ \mathrm{s/kg},
+\]
+which agrees reasonably well with the values predicted from aerodynamic considerations in Table~\ref{tab:damping_compare}. This agreement supports the conclusion that the observed damping is primarily viscous and linearly dependent on velocity, validating the assumption of light damping in the theoretical model.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Graph_Damping.png}
+    \caption{Graph of decay constant \(t_0\) versus mass showing linear trend. The slope (\(\alpha = 25~\mathrm{s\,kg^{-1}}\)) indicates proportionality between damping time and inertia.}
+    \label{fig:t0_vs_mass}
+\end{figure}
+
+\newpage
+\section{Discussion}
+
+The results clearly demonstrate that the vertical oscillation of a mass on a spring exhibits \textit{Simple Harmonic Motion} (SHM). The displacement–time graphs closely followed sinusoidal patterns, and the period increased with mass in accordance with Equation~\ref{eq:period}. The linear relationship between \(M\) and \(1/\omega^2\) confirms that the spring obeys Hooke’s Law within the experimental range.
+
+The experimentally determined spring constant, 
+\[
+k = (25.3 \pm 0.1)\,\text{N/m},
+\] 
+shows that the spring exhibits predominantly linear behaviour. Small deviations from perfect linearity are likely due to intrinsic factors such as internal friction within the spring coils and slight non-linear behaviour at larger displacements, even though the oscillations were kept within a small amplitude range. These effects can cause minor variations in the measured period, but overall the data confirm that the spring obeys Hooke’s Law.
+
+For the damped case, the observed exponential decrease in amplitude was consistent with the theoretical model (Equation~\ref{eq:damped}). The experimentally measured decay constants showed the relationship \(t_0 \approx 25.0~\mathrm{s/kg}\), indicate that the system was lightly damped, as expected from air resistance. The frequency of oscillation remained effectively unchanged, confirming that damping primarily affects amplitude rather than period. 
+
+The measured decay constants also agree in magnitude with predictions from aerodynamic drag models (Table~\ref{tab:damping_compare}), supporting the assumption that damping is predominantly viscous and linearly dependent on velocity. Overall, the experimental methods—including curve fitting in OriginPro—allowed precise determination of oscillation parameters with low uncertainty, verifying both the simple and damped harmonic motion models.
+
+\section{Conclusion}
+
+This experiment confirmed that the motion of a mass on a helical spring follows the equations of simple harmonic motion:
+\[
+\omega = \sqrt{\frac{k}{M}}, \qquad T = 2\pi \sqrt{\frac{M}{k}}.
+\] 
+From the linear dependence of \(M\) on \(1/\omega^2\), the spring constant was determined as
+\[
+k = (25.3 \pm 0.1)\,\text{N/m}.
+\]
+
+When damping was introduced using a metallic disc, the amplitude decayed exponentially according to 
+\[
+y = A e^{-t/t_0} \sin(\omega t + \phi),
+\] 
+with a decay constant of 
+\[
+t_0 = (25 \pm 8)\,\mathrm{s/kg}.
+\] 
+These results confirm the theoretical models for both undamped and damped oscillations, demonstrating the predictable, periodic behaviour of the spring–mass system and the measurable effect of air resistance on amplitude decay.
+
+
+\printbibliography
+
+\end{document}

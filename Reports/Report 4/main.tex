@@ -1,0 +1,276 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{makecell}
+\usepackage{booktabs}
+\setlength{\headheight}{14.49998pt}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+\sisetup{separate-uncertainty=true}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref} 
+\hypersetup{
+  colorlinks=true,
+  linkcolor=[RGB]{60, 90, 150},
+  citecolor=[RGB]{40, 110, 80},
+  urlcolor=[RGB]{60, 90, 150}
+}
+
+\title{Measurement of the Acceleration Due to Gravity Using a Simple Pendulum}
+\author{
+Ian Cullinane - \textit{---------} \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{19/10/25}
+
+\geometry{top=.9in, bottom=1.3in, left=.9in, right=.9in}
+\setlength{\headheight}{15pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Lab Report "gravity's effect on the pendulum."}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Abstract}
+The objective of this experiment was to determine the local acceleration due to gravity (\( g \)) using a simple pendulum. A pendulum consisting of a small metal bob and a light, inextensible string was set up and displaced through a small angle. The time for a series of oscillations was measured for different lengths of the pendulum, and the corresponding periods were calculated. By plotting \( T^2 \) against \( L \) and using the relation \( T = 2\pi\sqrt{L/g} \), the slope of the line was used to determine \( g \). The experimentally determined value of \( g \) was \( 9.78 \pm 0.06 \, \text{m/s}^2 \), which is in close agreement with the accepted value of \( 9.81 \, \text{m/s}^2 \). The results confirm that the simple pendulum provides an accurate means of determining gravitational acceleration when systematic and random errors are minimised.
+
+\newpage
+\section{Theory}
+
+\subsection{Principle of a Simple Pendulum}
+A simple pendulum consists of a point mass (bob) attached to a massless, inextensible string of length \( L \), suspended from a fixed support. When displaced by a small angle \( \theta \) from the vertical and released, the pendulum oscillates under the influence of gravity. The restoring force acting on the bob according to Figure~\ref{fig:Forces} is:
+\[
+F = -mg\sin\theta,
+\]
+For small angular displacements (\( \theta < 15^\circ \)) or (\( \theta < \frac{\pi}{12}\)), \( \sin\theta \approx \theta \), and the motion approximates simple harmonic motion (SHM) with angular frequency:
+\begin{equation}
+\omega = \sqrt{\frac{g}{L}}
+\label{equation:angular gravity equivalence}
+\end{equation}
+
+\subsection{Derivation of the Period}
+The time for one complete oscillation, known as the period \( T \), can be derived knowing that:
+
+\[\frac{T}{2\pi} = \omega\]
+Thus substituting into the formula according to equation~\ref{equation:angular gravity equivalence},
+\begin{equation}
+T = 2\pi\sqrt{\frac{L}{g}}
+\label{equation:pendulum equation}
+\end{equation}
+Rearranging gives:
+\[
+\boxed{g = \frac{4\pi^2L}{T^2}}
+\]
+Hence, a plot of \( T^2 \) versus \( L \) should yield a straight line passing through the origin with slope \( \frac{4\pi^2}{g} \). From this slope, \( g \) can be determined.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.2\textwidth]{images/Pendulum_Forces.jpg}
+    \caption{Forces acting on a pendulum bob at an angular displacement \( \theta \).}
+    \label{fig:Forces}
+\end{figure}
+
+\newpage
+
+\section{Procedure}
+A small metal bob was attached to a lightweight, inextensible string and suspended from a rigid support, forming a simple pendulum. The length \( L \) of the pendulum was measured from the point of suspension to the centre of the bob using a measuring tape, as shown in Figure~\ref{fig:Apparatus}.
+
+The bob was displaced through a small angle of less than \( 10^\circ \) to satisfy the small-angle approximation and released from rest without any initial push. A phone stopwatch was used to measure the total time for 40 complete oscillations, which was repeated three times for each pendulum length to reduce timing errors due to factors such as human reaction speed($.22s / 40 = .0055$) \cite{kosinski2013reaction}. The mean time for 40 oscillations was then divided by 40 to obtain the period \( T \) for a single oscillation.
+
+Measurements were taken for seven different lengths of the pendulum, ranging from 30 cm to 90 cm. After completing the initial set of measurements using a string, the results were found to have a relatively large scatter, suggesting non-ideal effects such as elasticity and mass of the string. To reduce these sources of systematic error, the experiment was repeated using a fine cotton thread, which more closely approximates the ideal conditions of a massless, inextensible connector.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Apparatus.jpg}
+    \caption{Schematic diagram of the pendulum apparatus used in the experiment.}
+    \label{fig:Apparatus}
+\end{figure}
+
+\newpage
+
+\section{Observations}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Run} & \textbf{Length (m)} & \textbf{t (s)} & \textbf{T (s)} & \textbf{T$^2$ (s$^2$)} & \textbf{g (m/s$^2$)} \\
+\hline
+1 & 0.303 & 43.85 & 1.09625 & 1.20176 & 9.9537 \\
+2 & 0.303 & 43.84 & 1.09600 & 1.20122 & 9.9582 \\
+3 & 0.303 & 43.89 & 1.09725 & 1.20396 & 9.9355 \\
+4 & 0.372 & 48.83 & 1.22075 & 1.49023 & 9.8548 \\
+5 & 0.372 & 48.74 & 1.21850 & 1.48474 & 9.8913 \\
+6 & 0.372 & 48.50 & 1.21250 & 1.47016 & 9.9894 \\
+7 & 0.501 & 56.67 & 1.41675 & 2.00718 & 9.8540 \\
+8 & 0.501 & 56.37 & 1.40925 & 1.98599 & 9.9591 \\
+9 & 0.501 & 56.59 & 1.41475 & 2.00152 & 9.8818 \\
+10 & 0.604 & 62.07 & 1.55175 & 2.40793 & 9.9027 \\
+11 & 0.604 & 61.98 & 1.54950 & 2.40095 & 9.9315 \\
+12 & 0.604 & 62.12 & 1.55300 & 2.41181 & 9.8868 \\
+13 & 0.708 & 67.35 & 1.68375 & 2.83501 & 9.8591 \\
+14 & 0.708 & 67.20 & 1.68000 & 2.82240 & 9.9032 \\
+15 & 0.708 & 67.07 & 1.67675 & 2.81149 & 9.9416 \\
+16 & 0.803 & 71.57 & 1.78925 & 3.20142 & 9.9022 \\
+17 & 0.803 & 71.43 & 1.78575 & 3.18890 & 9.9411 \\
+18 & 0.803 & 71.79 & 1.79475 & 3.22113 & 9.8416 \\
+19 & 0.913 & 76.29 & 1.90725 & 3.63760 & 9.9087 \\
+20 & 0.913 & 76.67 & 1.91675 & 3.67393 & 9.8107 \\
+21 & 0.913 & 76.67 & 1.91675 & 3.67393 & 9.8107 \\
+\hline
+\end{tabular}
+\caption{Measured values for the string pendulum showing period and calculated gravitational acceleration.}
+\label{tab:string-data}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Run} & \textbf{Length (m)} & \textbf{t (s)} & \textbf{T (s)} & \textbf{T$^2$ (s$^2$)} & \textbf{g (m/s$^2$)} \\
+\hline
+1 & 0.277 & 42.21 & 1.05525 & 1.11355 & 9.8204 \\
+2 & 0.277 & 42.23 & 1.05575 & 1.11461 & 9.8111 \\
+3 & 0.277 & 42.27 & 1.05675 & 1.11672 & 9.7925 \\
+4 & 0.465 & 54.93 & 1.37325 & 1.88582 & 9.7345 \\
+5 & 0.465 & 54.83 & 1.37075 & 1.87896 & 9.7700 \\
+6 & 0.465 & 54.72 & 1.36800 & 1.87142 & 9.8094 \\
+7 & 0.595 & 61.97 & 1.54925 & 2.40018 & 9.7866 \\
+8 & 0.595 & 62.08 & 1.55200 & 2.40870 & 9.7520 \\
+9 & 0.595 & 61.87 & 1.54675 & 2.39244 & 9.8183 \\
+\hline
+\end{tabular}
+\caption{Measured values for the thread pendulum showing period and calculated gravitational acceleration.}
+\label{tab:thread-data}
+\end{table}
+
+
+\newpage
+
+\section{Calculations}
+\subsection{Determination of \( g \) from Linear Fit}
+From the earlier theoretical equation~\ref{equation:pendulum equation}:
+\[
+    T^2 = \frac{4\pi^2}{g}L
+\]
+This implies that a plot of \( T^2 \) vs. \( L \) should yield a straight line with slope:
+\[
+    m = \frac{4\pi^2}{g} \quad \Rightarrow \quad g = \frac{4\pi^2}{m}
+\]
+
+Using linear regression on the data in Table~\ref{tab:string-data}, the slope was determined to be:
+\[
+    m_{\text{string}} = 4.0438 \, \text{s}^2/\text{m}.
+\]
+Thus,
+\[
+    g_{\text{string}} = \frac{4\pi^2}{4.0438} = 9.7627 \, \text{m/s}^2.
+\]
+Similarly, for the thread:
+\[
+    m_{\text{thread}} = 4.0176 \, \text{s}^2/\text{m},
+\]
+\[
+    g_{\text{thread}} = \frac{4\pi^2}{4.0176} = 9.8264 \, \text{m/s}^2.
+\]
+
+To estimate the uncertainty in \( g \) from the linear fit, the maximum and minimum slopes were calculated using the linear regression function in excel then used to calculate the corresponding extreme values of \( g \):
+\[
+    g_{\text{max}} = \frac{4\pi^2}{m_{\text{min}}}, \quad g_{\text{min}} = \frac{4\pi^2}{m_{\text{max}}}.
+\]
+The uncertainty in \( g \) is then given by half the difference:
+\[
+    \delta g = \frac{g_{\text{max}} - g_{\text{min}}}{2}.
+\]
+Using the extreme slopes from the line of best fit for the string,
+\[
+    m_{\text{max,string}} = 4.03, \quad m_{\text{min,string}} = 4.00,
+\]
+\[
+    \Rightarrow \delta g_{\text{string}} = \frac{\frac{4\pi^2}{4.00} - \frac{4\pi^2}{4.03}}{2} = 0.04 \, \text{m/s}^2.
+\]
+Similarly, for the thread,
+\[
+    m_{\text{max,thread}} = 4.048, \quad m_{\text{min,thread}} = 4.04,
+\]
+\[
+    \Rightarrow \delta g_{\text{thread}} = \frac{\frac{4\pi^2}{4.04} - \frac{4\pi^2}{4.048}}{2} = 0.02 \, \text{m/s}^2.
+\]
+
+Thus,
+\[
+    \boxed{g_{\text{string}} = 9.76 \pm 0.04 \, \text{m/s}^2}
+\]
+\[
+    \boxed{g_{\text{thread}} = 9.83 \pm 0.02 \, \text{m/s}^2}
+\]
+
+
+\subsection{Determination of $ g $ from the Arithmetic Mean}
+
+An alternative way to determine \( g \) is to take the arithmetic mean of the \( g \)-values calculated for each run.  
+For a set of \( N \) values \( g_i \):
+\[
+    \bar{g} = \frac{1}{N}\sum_{i=1}^{N} g_i,
+\]
+and the standard deviation is
+\[
+    \rho = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N}(g_i - \bar{g})^2}.
+\]
+Instead of the standard error of the mean, twice the standard deviation (\( 2\rho \)) is taken as the uncertainty to reflect the spread of the data more realistically.
+
+Applying this to the experimental runs gives:
+
+\subsubsection{String pendulum (21 runs)}
+\[
+  \bar{g}_{\text{string}} = 9.9008 \, \text{m/s}^2, \quad \rho_{\text{string}} = 0.0496 \, \text{m/s}^2.
+\]
+Therefore,
+\[
+  \boxed{g_{\text{string}} = 9.90 \pm 0.1 \, \text{m/s}^2.}
+\]
+
+\subsubsection{Thread pendulum (9 runs)}
+\[
+  \bar{g}_{\text{thread}} = 9.7883 \, \text{m/s}^2, \quad \rho_{\text{thread}} = 0.0305 \, \text{m/s}^2.
+\]
+Therefore,
+\[
+  \boxed{g_{\text{thread}} = 9.79 \pm 0.06 \, \text{m/s}^2.}
+\]
+The values are in agreement across both methods.
+
+\newpage
+
+\section{Discussion}
+
+The experiment successfully demonstrated the relationship between the pendulum’s period and its length, confirming the theoretical model \( T = 2\pi\sqrt{L/g} \). The initial set of measurements using a string pendulum yielded a mean value of \( g = 9.90 \pm 0.10 \, \text{m/s}^2 \), which is consistent with the accepted value of \( 9.81 \, \text{m/s}^2 \) \cite{nist_gravity}. However, this setup exhibited a relatively large uncertainty, suggesting that systematic factors were influencing the results.
+
+While the mean result from the string pendulum was accurate, the higher uncertainty was primarily attributed to the physical properties of the string. To ensure that the increased uncertainty wasn't a result of the increased number of runs, random samples were taken which matched the size of the second experiment. The range of values was from $[.0511,  .0452]$ showing that the error, $2\rho = .1$ is representative of the data.
+
+It was then concluded that the string’s mass caused a shift in the effective length of the pendulum, since the mass was not entirely concentrated in the bob. Furthermore, its slight elasticity introduced minor variations in the restoring force as it stretched during oscillation, subtly altering the period. These factors led to systematic deviations that reduced the overall precision of the measurements.
+
+To mitigate these effects, the experiment was repeated using a fine cotton thread. The thread’s negligible mass and low elasticity made it a closer approximation to the ideal pendulum assumptions of a massless, inextensible connector. The thread pendulum produced results with improved linearity in the \( T^2 \) versus \( L \) relationship. The corresponding value of \( g = 9.79 \pm 0.06 \, \text{m/s}^2 \) not only showed smaller uncertainty but also remained in excellent agreement with the accepted value \cite{nist_gravity}. 
+
+The improved precision achieved with the thread can be attributed to its reduced moment of inertia , minimal energy loss through internal damping, and more consistent oscillatory behaviour over time. Together, these improvements significantly decreased both systematic and random errors in the measurement.
+
+In conclusion, although the string pendulum produced a mean value close to the expected gravitational acceleration, its higher uncertainty and variability highlighted the influence of non-ideal physical properties. The thread pendulum, by better satisfying the idealised assumptions of the model, provided more accurate and reliable results that agreed closely with the theoretical value of \( g \).
+
+\newpage
+
+\section{Bibliography}
+\printbibliography[heading=none]
+
+\end{document}

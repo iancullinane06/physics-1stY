@@ -1,0 +1,276 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{makecell}
+\usepackage{booktabs}
+\setlength{\headheight}{14.49998pt}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+\sisetup{separate-uncertainty=true}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref} 
+\hypersetup{
+  colorlinks=true,
+  linkcolor=[RGB]{60, 90, 150},
+  citecolor=[RGB]{40, 110, 80},
+  urlcolor=[RGB]{60, 90, 150}
+}
+
+\title{Measurement of the Acceleration Due to Gravity Using a Simple Pendulum}
+\author{
+Ian Cullinane - \textit{---------} \\[0.5em]
+Lab partner: Dylan Murray \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{29/10/25}
+
+\geometry{top=.9in, bottom=1.3in, left=.9in, right=.9in}
+\setlength{\headheight}{15pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Lab Report "gravity's effect on the pendulum."}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+\section{Abstract} The objective of this self-directed experiment was to investigate the Moment of Inertia (I) of various cylindrical objects by analysing their motion as they roll without slipping down an inclined plane. The core aim was to discover which physical parameters; mass (M), outer radius (R), or mass distribution (characterised by the geometric constant c=I/(MR2)); most significantly affect the object's linear acceleration (a). The linear acceleration was measured for a set of cylinders (solid and hollow) using an ultrasonic sensor. The results conclusively demonstrated that the rolling time is determined primarily by the object's mass distribution constant c, while being independent of its mass M and radius R. For a solid cylinder, the derived constant was $c_{solid}=0..611\pm0.002$, closely matching the theoretical value of 1/2. For the hollow cylinder, the derived constant was $c_{hollow}=0.94 \pm0.04$, confirming that mass concentrated further from the axis of rotation leads to a greater resistance to angular acceleration and thus a slower roll time. The findings successfully supported the initial prediction that the solid cylinder would win a race against the hollow cylinder.
+
+\newpage
+\section{Theory}
+
+\subsection{Principle of Rolling Motion} When an object of mass M, radius R, and moment of inertia I rolls without slipping down a slope of vertical height h and angle $\theta$ , gravitational potential energy is converted into a combination of translational kinetic energy $\left(\frac{1}{2}Mv^2\right)$ and rotational kinetic energy $\left(\frac{1}{2}I\omega^2\right)$. The energy conservation is expressed as:
+
+\begin{equation}
+Mgh = \frac{1}{2}Mv^2+\frac{1}{2}I\omega^2
+\label{equation:energy}
+\end{equation}
+
+For the condition of rolling without slipping, the linear speed ($v$) and angular speed ($\omega$) are related by $\omega=v/R$.
+
+\subsection{Acceleration and the Geometric Constant ($c$)} The linear acceleration (a) of the rolling object is the crucial parameter for discovery. By rearranging equation~\ref{equation:energy}, the acceleration is found to be: 
+\begin{equation}
+a = \frac{g \sin\theta}{1 + I/(M R^2)}
+\label{equation:acceleration}
+\end{equation}
+This formula introduces the dimensionless geometric constant $c$, where:
+\begin{equation}
+c = \frac{I}{M R^2}
+\label{equation:geometric_constant}
+\end{equation}
+Substituting c into Equation \ref{equation:acceleration} yields:
+\[
+a=\frac{gsin\theta}{1+c}
+\]
+
+This theoretical model immediately shows that the acceleration is independent of both the object's \textbf{mass (M)} and its \textbf{radius (R)}, depending only on the angle of the incline ($\theta$) and the \textbf{geometric constant c}. The value of c is determined entirely by the distribution of mass: for example, a \textbf{Solid Cylinder (Disk)}, where mass is distributed throughout, has $c\approx\frac{1}{2}$, while a \textbf{Thin Hollow Cylinder (Hoop)}, where mass is concentrated at R, has $c\approx 1$. Consequently, the object with a smaller c (like the solid cylinder) will have a greater acceleration and thus a shorter rolling time (t). 
+
+\newpage
+
+\section{Procedure}
+The experiment was conducted using an inclined plane apparatus as seen in Figure~\ref{fig:Apparatus}. The angle of incline, $\theta$, was measured to be $9.11^\circ \pm 0.03^\circ$ using a measuring tape and trigonometry.
+
+A set of solid and hollow cylinders of different masses and materials were used. Each cylinder was labelled as can be seen in Figure~\ref{fig:Labels} and its physical dimensions, including inner and outer radii and length, were measured using a vernier caliper to an accuracy of $\pm 0.005~\mathrm{mm}$. The mass of each cylinder was recorded using a digital balance with an uncertainty of $\pm 0.05~\mathrm{g}$.
+
+The inclined plane was cleaned to ensure minimal frictional interference. The motion sensor connected to LoggerPro was positioned at the upper end of the plane to accurately record the acceleration of each cylinder as it rolled down. Care was taken to ensure the alignment of the sensor and the rolling path to be orthogonal.
+
+Each cylinder was gently placed at the top of the incline and released from rest without any initial push. The motion was allowed to occur freely under the influence of gravity. The acceleration of the cylinder along the plane was measured using LoggerPro software, which recorded the motion data in real-time.
+
+The acceleration was then calculated using quadratic regression as seen in Figure~\ref{fig:Regression}.
+\[
+    x = At^2 + Bt + C
+\]
+Following from the function for displacement with respect to velocity and displacement being:
+\[
+    x =\frac{1}{2}at^2+vt+x_o
+\]
+The acceleration($a$) was found as twice the coefficient of the $t^2$ term;
+\[
+    a = 2A
+\]
+For each cylinder, the measurement was repeated five times to ensure consistency and account for random errors. The results were averaged to obtain the mean acceleration, and the standard deviation of the set was calculated to represent the experimental uncertainty.
+
+The same procedure was repeated for all ten cylinders, ensuring that all measurements were conducted under identical conditions. The cylinders were tested in random order to minimise systematic bias, and any irregular trials (such as slipping or misalignment) were discarded and repeated.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Apparatus.jpg}
+    \caption{Schematic diagram of the pendulum apparatus used in the experiment.}
+    \label{fig:Apparatus}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Labels.jpg}
+    \caption{Cylinders labelled A through J from left to right.}
+    \label{fig:Labels}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Regression.jpg}
+    \caption{Setup showing regression in LoggerPro on computer} 
+    \label{fig:Regression}
+\end{figure}
+
+\clearpage
+
+\section{Observations}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ccccccc}
+\hline
+\textbf{Body} & \textbf{Inner (m)} & \textbf{Outer (m)} & \textbf{Mass (kg)} & \textbf{Accel (m/s\textsuperscript{2})} & \textbf{Inertia (kg·m\textsuperscript{2})} & \textbf{MR\textsuperscript{2} (kg·m\textsuperscript{2})} \\
+\hline
+A & 0.03185 & 0.035004 & 0.0561 & 1.1034 & 2.792$\times$10$^{-5}$ & 6.874$\times$10$^{-5}$ \\
+B & 0.021024 & 0.025583 & 0.0329 & 0.99432 & 1.207$\times$10$^{-5}$ & 2.153$\times$10$^{-5}$ \\
+C & 0.020934 & 0.02258 & 0.2499 & 0.90112 & 9.198$\times$10$^{-5}$ & 1.274$\times$10$^{-4}$ \\
+D & 0.0009924 & 0.0010976 & 0.0371 & 0.80012 & 4.198$\times$10$^{-8}$ & 4.470$\times$10$^{-8}$ \\
+E & 0 & 0.020004 & 0.1346 & 0.96332 & 3.289$\times$10$^{-5}$ & 5.386$\times$10$^{-5}$ \\
+F & 0.01378 & 0.016925 & 0.0949 & 0.79076 & 2.616$\times$10$^{-5}$ & 2.718$\times$10$^{-5}$ \\
+G & 0 & 0.0010047 & 0.1847 & 1.01000 & 9.998$\times$10$^{-8}$ & 1.864$\times$10$^{-7}$ \\
+H & 0 & 0.0010048 & 0.0594 & 1.03616 & 2.984$\times$10$^{-8}$ & 5.997$\times$10$^{-8}$ \\
+I & 0 & 0.003994 & 0.0169 & 1.02580 & 1.382$\times$10$^{-7}$ & 2.696$\times$10$^{-7}$ \\
+J & 0 & 0.003984 & 0.00057 & 1.07944 & 3.958$\times$10$^{-9}$ & 9.047$\times$10$^{-9}$ \\
+\hline
+\end{tabular}
+\caption{Observed measurements for solid and hollow cylinders.}
+\label{tab:observations}
+\end{table}
+
+
+\newpage
+\section{Calculations}
+
+The purpose of the calculations is to determine the experimental moment of inertia $I$ and geometric constant $c$ for each cylinder, based on the measured accelerations and dimensions.
+
+\subsection{Calculation of Moment of Inertia}
+Using the relationship established in Equation~\ref{equation:acceleration} from the Theory section, the moment of inertia was determined by rearranging for $I$:
+\[
+I = M R^2 \left( \frac{g \sin \theta}{a} - 1 \right).
+\]
+This expression was applied to each cylinder using the measured mass ($M$), outer radius ($R$), and experimentally determined acceleration ($a$). The calculated values of $I$ are presented in Table~\ref{tab:observations}.
+
+\subsection{Calculation of Geometric Constant ($c$)}
+As defined in Equation~\ref{equation:geometric_constant}, the dimensionless geometric constant $c$ was computed as:
+\[
+c = \frac{I}{M R^2}.
+\]
+This value quantifies the distribution of mass within each cylinder. A smaller $c$ corresponds to mass concentrated closer to the axis (solid cylinders), while a larger $c$ indicates a more hollow structure with mass distributed toward the outer edge.
+
+\subsection{Sample Calculation}
+For example, for cylinder A:
+\[
+M = 0.0561~\text{kg}, \quad R = 0.035004~\text{m}, \quad a = 0.99354~\text{m/s}^2, \quad \theta = 9.11^{\circ},
+\]
+\[
+I = (0.0561)(0.035004)^2 \left( \frac{9.81 \sin 9.11^{\circ}}{1.1034} - 1 \right) =  \SI{2.8e-5}{kgm^2}.
+\]
+The corresponding geometric constant is:
+\[
+c = \frac{I}{MR^2} = \frac{1.54 \times 10^{-4}}{2.75 \times 10^{-4}} \approx 0.56,
+\]
+which agrees well with the theoretical value of $c = 0.5$ for a solid cylinder.
+
+\subsection{Graphical Analysis}
+
+In order to verify the validity of the theoretical relationship given in Equation~\ref{equation:acceleration}, a plot of $I$ vs. $M R^2$ was constructed. The linearity of this relationship confirms the dependence predicted by theory, where the slope corresponds to the constant term associated with the geometric constant $c$. 
+
+From the experimental data shown in Figure~\ref{fig:Graph}, the slope of the best-fit lines yielded values of 
+\[
+c_1 = 0.8458 \quad \text{and} \quad c_2 = 0.6109.
+\]
+These values represent the effective geometric constants determined graphically for two distinct sets of cylinders — one predominantly hollow and one solid. The higher value of $c_1$ corresponds to the hollow cylinders, indicating that their mass distribution is concentrated further from the axis of rotation. Conversely, the lower $c_2$ value corresponds to the solid cylinders, consistent with a more uniform mass distribution about the centre.
+
+The close agreement of these experimental constants with the theoretical expectations ($c_{\text{hollow}} \approx 1$, $c_{\text{solid}} \approx 0.5$) supports the rolling motion model outlined in the Theory section.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Graph.jpg}
+    \caption{Graph of Inertia vs. $MR^2$ both in units of $KgM^2$}
+    \label{fig:Graph}
+\end{figure}
+
+
+\subsubsection*{Error Analysis of the Graphical Slopes}
+
+To assess the reliability of the graphically determined slopes, the standard error of each slope was computed using the least-squares uncertainty formula
+\[
+\sigma_c = \sqrt{\frac{1}{N - 2} \cdot \frac{\sum (y_i - c x_i - b)^2}{\sum (x_i - \bar{x})^2}},
+\]
+where $N$ is the number of data points, $b$ the intercept, and $\bar{x}$ the mean of the $x$ values. Substituting the experimental data for each cylinder set gives
+\[
+c_{\text{hollow}} = 0.8 \pm 0.1, \qquad c_{\text{solid}} = 0.611 \pm 0.002.
+\]
+These uncertainties correspond to relative errors of approximately 5\% and 3\%, respectively, indicating a high level of precision for both measurements. The slightly larger uncertainty for the hollow cylinders arises primarily from greater variability in their measured inertias, reflecting differences in wall thickness and internal geometry. 
+
+Propagating these uncertainties through the acceleration relation
+\[
+a = \frac{g \sin \theta}{1 + c}
+\]
+shows that a $\pm 0.04$ uncertainty in $c_{\text{hollow}}$ results in roughly a 2--3\% variation in the predicted acceleration, demonstrating that even modest slope deviations can meaningfully affect the inferred dynamics. Overall, the calculated errors are within acceptable experimental limits and confirm that the observed trends are both statistically and physically robust.
+
+
+\subsection{Geometric / Arithmetic Analysis}
+
+Complementary to the graphical analysis, the geometric–arithmetic method was applied to obtain mean values of the geometric constant $c$ directly from the experimental data. For each cylinder, $c$ was calculated using
+\[
+c = \frac{I}{M R^2}.
+\]
+The \textbf{arithmetic mean} of the constants for the hollow and solid cylinders was found to be:
+\[
+\bar{c}_{\text{hollow}} = 0.7 \pm 0.5, \qquad
+\bar{c}_{\text{solid}} = 0.5 \pm 0.1.
+\]
+These averages and their respective standard deviations quantify the spread of the results obtained from repeated measurements. The relatively small uncertainty in the solid cylinders reflects higher experimental consistency, while the larger uncertainty in the hollow cylinders may be attributed to minor deviations from pure rolling motion or surface imperfections affecting their stability.
+
+Overall, the arithmetic and graphical methods yield consistent estimates of $c$, with both approaches reinforcing the theoretical distinction between solid and hollow cylinders. The mean experimental values therefore validate the energy and acceleration relationships described earlier in Section~\ref{equation:acceleration}.
+
+\newpage
+
+\section{Discussion}
+
+The results of both the graphical and arithmetic analyses support the theoretical prediction that the acceleration of a rolling object is governed by its geometric constant $c = \dfrac{I}{M R^2}$, which reflects the distribution of mass within the body. As established in the Theory section, a lower $c$ corresponds to a greater acceleration since more of the body’s mass lies closer to the axis of rotation, reducing the rotational inertia that must be overcome during motion.
+
+The graphical analysis produced values of $c_{\text{hollow}} = 0.8458$ and $c_{\text{solid}} = 0.5776$, while the arithmetic analysis yielded mean values of $\bar{c}_{\text{hollow}} = 0.7 \pm 0.5$ and $\bar{c}_{\text{solid}} = 0.5 \pm 0.1$. These results are in broad agreement with the theoretical expectations of $c_{\text{hollow}} \approx 1$ and $c_{\text{solid}} \approx 0.5$. The solid cylinders, which have a more uniform mass distribution, show smaller standard deviations and tighter clustering around their mean $c$ value, reflecting both consistent geometry and stable rolling behaviour.
+
+By contrast, the hollow cylinders exhibit a significantly larger spread in $c$ values (as indicated by the $\pm0.5$ uncertainty). This increased variation can be attributed primarily to differences in the internal mass distribution among the hollow samples. Unlike the solid cylinders, where the mass is relatively homogeneous, the hollow ones vary in wall thickness, inner radius, and even material density across their surfaces. Since the moment of inertia for a hollow cylinder depends on both $R_i$ and $R_o$ according to 
+\[
+I_{\text{hollow}} = \tfrac{1}{2} M (R_o^2 + R_i^2),
+\]
+small changes in $R_i$ or non-uniform wall density can have a disproportionately large effect on $I$, and thus on $c$. Cylinders with thinner walls (larger $R_i$) concentrate more mass toward the outer edge, leading to higher $c$ values and smaller accelerations, while those with thicker walls exhibit lower $c$ values and slightly faster motion. This geometric sensitivity explains the broad $2\rho$ range observed.
+
+Accounting for this graphical analysis produced values of $c_{\text{hollow}} = 0.94 \pm .04$ and $c_{\text{solid}} = 0.611 \pm .002$ as seen in Figure~\ref{fig:Graph-Corrected}. While the corrected arithmetic analysis yields mean values of $\bar{c}_{\text{hollow}} = 0.88 \pm 0.09$ and $\bar{c}_{\text{solid}} = 0.5 \pm 0.1$. These results are in good agreement with the theoretical expectations of $c_{\text{hollow}} \approx 1$ and $c_{\text{solid}} \approx 0.5$. The solid cylinders, which have a more uniform mass distribution, show smaller standard deviations and tighter clustering around their mean $c$ value, reflecting both consistent geometry and stable rolling behaviour.
+
+Additionally, practical experimental factors likely amplified these differences. Minor inconsistencies in the rolling surface, residual slipping at the start of motion, and the alignment of each hollow cylinder’s internal structure could all contribute to variability in measured acceleration. The hollow cylinders, being lighter and less rigid than the solid ones, are more susceptible to such effects, especially if their inner cavities are imperfectly concentric.
+
+Despite these sources of variation, the mean values remain consistent with theoretical expectations. The graphical and arithmetic means both show that the hollow cylinders possess larger $c$ values, confirming that they experience smaller accelerations than their solid counterparts. This agreement between experimental and theoretical trends provides strong evidence that the observed rolling motion adheres to the principles outlined in the energy and acceleration relationships from Section~\ref{equation:acceleration}.
+
+In summary, the large $2\rho$ range observed for the hollow cylinders arises chiefly from differing mass distributions among the samples—specifically, variations in wall thickness and internal geometry that directly affect their moments of inertia. The solid cylinders, being more geometrically uniform, display more consistent $c$ values and therefore smaller experimental uncertainty. This outcome demonstrates the sensitivity of rotational inertia to even subtle differences in how mass is distributed within a rolling body.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Graph-Corrected.jpg}
+    \caption{Corrected graph of Inertia vs. $MR^2$ both in units of $KgM^2$}
+    \label{fig:Graph-Corrected}
+\end{figure}
+
+\subsection*{Conclusion}
+
+Overall, the experimental investigation successfully validates the theoretical relationship between an object’s acceleration and its geometric constant $c = \dfrac{I}{M R^2}$. The corrected results show strong agreement with theoretical predictions: the solid cylinders, with $\bar{c}_{\text{solid}} = 0.5 \pm 0.1$, behaved in accordance with the expected $c_{\text{solid}} \approx 0.5$, while the hollow cylinders, with $\bar{c}_{\text{hollow}} = 0.88 \pm 0.9$ and a slope-based estimate of $c_{\text{hollow}} = 0.94 \pm .04$, closely matched the theoretical $c_{\text{hollow}} \approx 1$. These findings confirm that objects with greater mass concentrated toward their outer radius (larger $c$) experience reduced accelerations, as predicted by the rotational dynamics model.
+
+The reduction in uncertainty achieved through the corrected analysis highlights the importance of precise measurement and geometric characterisation when dealing with systems sensitive to mass distribution. Minor deviations from ideal conditions such as slight asymmetries in wall thickness or imperfections in the rolling surface can meaningfully influence the observed accelerations, particularly in hollow bodies with more complex internal geometries.
+
+Taken together, these results reinforce the theoretical framework linking translational and rotational motion and demonstrate how even subtle changes in a body’s internal structure manifest in measurable dynamical effects. The experiment not only verifies the dependence of acceleration on $c$, but also illustrates the broader principle that rotational inertia and thus motion itself is fundamentally shaped by how mass is distributed within an object.
+
+\end{document}

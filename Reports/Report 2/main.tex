@@ -1,0 +1,172 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{makecell}
+\usepackage{booktabs}
+\setlength{\headheight}{14.49998pt}
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{references.bib}
+\sisetup{separate-uncertainty=true}
+\usepackage[T1]{fontenc}
+
+\title{Verification of Hooke's Law}
+\author{Ian Cullinane - \textit{---------} \quad Lab partner: Dylan Murray}
+\date{\today}
+
+\geometry{top=.9in, bottom=1.3in, left=.9in, right=.9in}
+\setlength{\headheight}{15pt}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Lab Report "Verification of Hooke's Law"}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Abstract}
+The aim of this experiment is to verify Hooke’s law by measuring the extension of a spring under varying loads and determining whether the force is proportional to the displacement.
+
+\section{Theory}
+\subsection{Hooke's Law}
+Hooke's law states that the force required to extend or compress a linear helical spring is directly proportional to the displacement, provided the elastic limit of the spring is not exceeded. Mathematically, this can be expressed as the first order linear approximation:
+\[
+F = k \Delta x
+\]
+where:
+\( F \) is the force applied to the spring (in Newtons, N),
+\( k \) is the spring constant (in Newtons per meter, N/m),
+\( \Delta x \) is the displacement or elongation of the spring from its equilibrium position (in meters, m). \cite{hooke1678ut}
+
+\begin{figure}[h]
+    \centering 
+    \includegraphics[width=0.6\textwidth]{images/Hookes Law.jpg}
+    \caption{Diagram illustrating Hooke’s Law, showing the relationship between applied force and spring extension. \cite{vanstone2022hookeslaw}}
+    \label{fig:hookes-law}
+\end{figure}
+
+This equation holds true as long as the spring operates within its elastic limit, meaning the material does not undergo permanent deformation. As shown in Figure~\ref{fig:hookes-law}, the applied force \( F \) causes a proportional extension \( \Delta x \) in the spring, demonstrating the linear relationship described by Hooke’s Law.
+
+\subsection{Elastic Limit and Plastic Deformation}
+The elastic limit refers to the maximum amount a spring can be stretched or compressed without undergoing permanent deformation. If the force exceeds the elastic limit, the spring may no longer return to its original shape, and the relationship between force and displacement no longer holds linearly.
+
+\subsection{Spring Constant}
+The spring constant \( k \) is a measure of the stiffness of the spring. A higher value of \( k \) indicates a stiffer spring, meaning it requires more force to produce the same displacement. The spring constant can be determined by rearranging Hooke's law:
+\[
+k = \frac{F}{\Delta x}
+\]
+where \( F \) is the applied force, and \( \Delta x \) is the displacement caused by the force. This gives us the units N/m
+
+\newpage
+\section{Procedure}
+The spring is hung vertically from a retort stand alongside a meter stick to measure the displacement as seen in \ref{fig:apparatus}. The initial position of the spring is recorded with the slotted mass hook suspended. This is the equilibrium position.
+
+Incremental known masses are added to the spring, and after each addition, the new displacement (\( \Delta x \)) is measured using the meter stick.
+
+The displacement of the spring (\( \Delta x \)) is noted for each corresponding applied force. Each displacement is measured carefully to ensure precision in determining the change in length.
+
+The measurements are repeated when removing the masses for redundancy.
+
+A graph of applied force \( F \) (y-axis) against displacement \( \Delta x \) (x-axis) is plotted. The slope of the line should provide the spring constant \( k \).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/Apparatus.jpg}
+    \caption{Diagram illustrating apparatus.}
+    \label{fig:apparatus}
+\end{figure}
+
+\textbf{Precautions:}
+Ensured the spring was not stretched beyond its elastic limit to maintain a linear relationship.
+Verified that the spring was vertically aligned to prevent any lateral forces affecting the measurement.
+Minimised oscillations after adding masses to ensure accurate readings.
+
+\newpage
+
+\section{Observations}
+\begin{table}[!ht]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Mass (kg) & Force \( F \) (N) & Displacement \( \Delta x \) (m) \\
+\hline
+.5 & 0.49 & 0.0242 \\
+.10 & 0.98 & 0.0482 \\
+.15 & 1.47 & 0.0729 \\
+.20 & 1.96 & 0.0971 \\
+.25 & 2.45 & 0.121 \\
+.3 & 2.94 & 0.1455 \\
+.35 & 3.43 & 0.1690 \\
+\hline
+\end{tabular}
+\caption{Data for force and displacement measurements.}
+\end{table}
+
+\newpage
+
+\section{Calculations}
+\subsection{Determining Spring Constant}
+Using Hooke's law, the spring constant \( k \) can be calculated from the slope of the graph of force versus displacement. Since the force is proportional to the displacement, the slope is given by:
+\[
+k = \frac{F}{\Delta x}
+\]
+For the data points:
+
+\[
+k = \frac{3.43 \, \text{N}}{0.1690 \, \text{m}} = 20.30186446 \, \text{N/m}
+\]
+
+Thus, the spring constant is approximately \( k = 20.30 \, \text{N/m} \).
+
+\subsection{Error Calculation}
+The uncertainty in the displacement is determined from the resolution of the meter stick(0.0005 m), which corresponds to an uncertainty ($e$) of \( \pm 0.0005 \, \text{m} \).
+
+\[
+    k_{min} = \frac{F_{max}}{\Delta x_{max} + 2e} = 3.43 / .1695 = \SI{20.177}{N/m}
+\]
+\[
+    k_{max} = \frac{F_{max}}{\Delta x_{max} + 2e} = 3.42 / .1685 = \SI{20.297}{N/m}
+\]
+\break
+\[
+    k = \SI{20.18 \pm .12}{N/m}
+\]
+
+\subsection{Graphical Analysis}
+A graph of force versus displacement (as shown below) yields a linear relationship, with the slope of the line corresponding to the spring constant \( k = \SI{20.25097681}{N\m} \) using linear regression.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\textwidth]{images/Graph.png}
+\caption{Graph of force versus displacement, confirming the linear relationship predicted by Hooke's law.}
+\end{figure}
+
+\newpage
+
+\section{Results}
+\begin{itemize}
+    \item The spring constant \( k \) was determined to be \( k = \SI{20.18 \pm .12}{N/m} \), confirming the validity of Hooke's law.
+    \item The relationship between force and displacement was linear within the experimental error, as shown in the graph with an $R^2 = 0.999989041$.
+\end{itemize}
+
+\section{Error Analysis}
+\begin{itemize}
+    \item Instrumental uncertainty: The resolution of the displacement measurements contributed to small errors in force and displacement but overall the verification proved incredibly accurate with an $R^2 = 0.999989041$.
+    \item Spring non-idealities: At higher forces, the spring may have begun to approach its elastic limit, causing slight deviations from linearity.
+\end{itemize}
+
+\section{Conclusion}
+The experiment successfully verified Hooke’s law, with a clear linear relationship between force and displacement. The calculated spring constant was \( k = \SI{20.18 \pm .12}{N/m} \), consistent with the linear regression for the spring \( k = \SI{20.25097681}{N\m} \).
+
+\section{References}
+\printbibliography
+
+\end{document}

@@ -1,0 +1,510 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\geometry{top=1in, bottom=1.2in, left=1in, right=1in}
+\sisetup{separate-uncertainty=true}
+
+% Header
+\pagestyle{fancy}
+\fancyhead[L]{Ian Cullinane}
+\fancyhead[R]{Experiment 7: Torsion of a Steel Bar}
+
+\title{\textbf{To Determine the Torsion Constant of a Steel Bar and the Modulus of Rigidity of Steel}}
+\author{
+Ian Cullinane – \textit{---------} \\[0.5em]
+Lab Partner: Dylan Murray \\[0.5em]
+\textit{Demonstrators: --------- \& ---------}
+
+}
+\date{7 November 2025}
+
+\begin{document}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+\section{Abstract}
+This experiment aimed to determine the torsion constant (\(c\)) of a steel rod and, from it, calculate the shear modulus (\(G\)) of steel using both static and dynamic methods.
+
+In the \textit{static method}, known torques were applied by suspending masses from a string wound around a drum attached to the free end of a steel rod, and the resulting angular deflections (\(\theta\)) were measured. The linear relationship \(T = c\theta\) allowed the torsion constant to be determined. Two measurements on rods of different lengths produced consistent torsion constants, yielding shear moduli \(G_{\text{static}} \approx 7.1 - 7.4 \times 10^{10}\ \mathrm{Pa}\), in agreement with literature values for low-carbon steel.
+
+In the \textit{dynamic method}, torsional oscillations of a separate rod with a wooden cylinder at its free end were recorded, and the angular frequency (\(\omega\)) was measured. The torsion constant was calculated from \(c = I \omega^2\), where \(I\) is the cylinder’s moment of inertia, resulting in \(G_{\text{dyn}} \approx 7.9 \times 10^{10}\ \mathrm{Pa}\). The higher modulus suggests the dynamic rod may be stiffer or of a different steel type.
+
+Overall, both static and dynamic methods reliably determine torsion constants and shear moduli. The dynamic method is validated by the lightly damped, high-quality torsional oscillations observed, demonstrating minimal energy loss and confirming the accuracy of the harmonic approximation.
+
+\newpage
+\section{Theory}
+
+\subsection{Torsion of a Cylindrical Rod}
+When one end of a cylindrical rod of radius \(a\) and length \(l\) is fixed and the other twisted by an angle \(\theta\), the applied torque \(T\) is proportional to \(\theta\):
+\begin{equation}
+T = c\,\theta,
+\label{eq:torsion}
+\end{equation}
+where \(c\) is the torsion constant of the system (in \(\mathrm{N\,m\,rad^{-1}}\)).
+  
+For a uniform cylinder of circular cross-section, \(c\) is given by:
+\begin{equation}
+c = \frac{\pi G a^4}{2l},
+\label{eq:torsion_constant}
+\end{equation}
+where \(G\) is the shear modulus (modulus of rigidity) of the material\cite{landau_elasticity}. Rearranging gives:
+\begin{equation}
+G = \frac{2lc}{\pi a^4}.
+\label{eq:modulus}
+\end{equation}
+\subsection{Static Method}
+If a mass \(M\) is suspended from a string wound around a drum of radius \(d\), the applied torque on the rod is:
+\[
+T = M g d.
+\]
+
+From Equation~\ref{eq:torsion}, the restoring torque in the rod is given by:
+\[
+T = c\,\theta,
+\]
+where \(c\) is the torsion constant of the rod.
+
+Thus, the applied torque is directly proportional to the angular displacement:
+\[
+T \propto \theta.
+\]
+
+If a graph of \(T\) versus \(\theta\) is plotted, it should yield a straight line through the origin with slope equal to the torsion constant:
+\begin{equation}
+c = \frac{T}{\theta}.
+\label{eq:static_c}
+\end{equation}
+
+From the best-fit line, the slope \(s = \frac{\Delta T}{\Delta \theta}\) gives:
+\[
+c = s.
+\]
+\subsection{Dynamic Method: Torsional Oscillations}
+When a cylinder of moment of inertia \(I\) is attached to the free end of the rod, the system performs torsional oscillations. The restoring torque acting on the cylinder is:
+\[
+T = -c\theta,
+\]
+and the equation of motion is:
+\[
+I \frac{d^2\theta}{dt^2} = -c\theta.
+\]
+
+This is the equation for simple harmonic motion, where the angular frequency \(\omega\) is related to the torsion constant by:
+\begin{equation}
+\omega = \sqrt{\frac{c}{I}}.
+\label{eq:omega}
+\end{equation}
+
+Rearranging gives an expression for the torsion constant:
+\begin{equation}
+c = I \omega^2.
+\label{eq:dynamic_c}
+\end{equation}
+
+For a solid cylinder of mass \(M\) and radius \(R\), the moment of inertia is given by:
+\begin{equation}
+I = \frac{1}{2} M R^2.
+\label{eq:moment}
+\end{equation}
+
+Thus, substituting for \(I\),
+\[
+c = \frac{1}{2} M R^2 \omega^2.
+\]
+
+Once \(c\) has been determined from the measured angular frequency, the modulus of rigidity \(G\) can be found using equation~\ref{eq:modulus};
+\[
+G = \frac{2lc}{\pi a^4}.
+\]
+
+\subsection{Error Analysis}
+For multiplicative quantities (e.g., \(G = \frac{2lc}{\pi a^4}\)), fractional errors combine additively:
+\begin{equation}
+\frac{\Delta G}{G} = \frac{\Delta l}{l} + \frac{\Delta c}{c} + 4\frac{\Delta a}{a}.
+\end{equation}
+For additive quantities, absolute errors add:
+\[
+\Delta C = \Delta A + \Delta B.
+\]
+Uncertainties less than one-third of the largest term can generally be neglected.
+
+\newpage
+\section{Procedure}
+\subsection{Static Method}
+The static torsion experiment was performed with one end of a steel rod rigidly clamped horizontally. A circular drum of radius \(d\) was attached to the free end, allowing free rotation as can be seen in Figure~\ref{fig:static_setup}. A fine string was wound around the drum, and a known mass \(M\) was suspended from its end, applying a torque \(T = M g d\) to the rod. The resulting angular deflection \(\theta\) of the rod was measured using a protractor / optical scale. 
+
+The procedure was repeated for several values of \(M\) to obtain multiple \((\theta, T)\) data points. A graph of applied torque \(T\) (y-axis) versus angular deflection \(\theta\) (x-axis) was plotted. The slope of the best-fit line, \(s = \Delta T / \Delta \theta\), provided the torsion constant \(c = s\). The shear modulus \(G\) was then calculated from \(c\) and the rod dimensions using Equation~\ref{eq:modulus}. This procedure was performed for rods of two lengths: the short rod (\(\approx l/2\)) and the full rod (\(l\)), as shown in Figure~\ref{fig:static_setup}.
+
+\subsection{Dynamic Method}
+For the dynamic torsion experiment, a separate steel rod was suspended vertically, with a wooden cylinder of mass \(M\) and radius \(R\) attached to its free end as seen in Figure~\ref{fig:dynamic_setup}. The system was twisted through a small angle (\(\approx 5-10^\circ\)) and released to undergo torsional oscillations. 
+
+Angular displacement versus time was recorded using LoggerPro. From the fitted oscillation data, the variable \(w\) was extracted along with $t_0$ and $A$, and the angular velocity was calculated as:
+\[
+\omega = \frac{\pi}{w}.
+\]
+
+The moment of inertia of the cylinder was calculated using \(I = \tfrac{1}{2} M R^2\). The torsion constant was then obtained from \(c = I \omega^2\), and the shear modulus \(G\) was computed using Equation~\ref{eq:modulus} and the dimensions of the dynamic rod. The oscillations were kept small to ensure the validity of the linear torsion approximation, and multiple oscillation cycles were used to obtain an average value of \(\omega\) as can be seen in Figure~\ref{fig:fitted_data}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Static-setup.jpg}
+    \caption{Static setup showing the torque applied by a hanging mass.}
+    \label{fig:static_setup}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Dynamic-setup.jpg}
+    \caption{Dynamic setup for torsional oscillations with a wooden cylinder.}
+    \label{fig:dynamic_setup}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Fitted-data.png}
+    \caption{Plot of angular displacement($\theta$/ Voltage) versus time fitted using LoggerPro to determine the value $w$}
+    \label{fig:fitted_data}
+\end{figure}
+
+\clearpage
+\section{Observations}
+\vspace{-.5cm}
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{llllll}
+    \hline
+        Mass (Kg) & $\Delta \theta$ (rads) & Length (m) & Torque (Nm) & c (Nm/rad) & G (Pa) \\ \hline
+        0.1 & 0.087266463 & 0.4910 & 0.0848582 & 0.972403343 & 6.52E+10 \\ 
+        0.1 & 0.089011792 & 0.4910 & 0.0848582 & 0.953336611 & 6.40E+10 \\ 
+        0.1 & 0.089011792 & 0.4910 & 0.0848582 & 0.953336611 & 6.40E+10 \\ 
+        0.15 & 0.120427718 & 0.4910 & 0.1272873 & 1.056960156 & 7.09E+10 \\ 
+        0.15 & 0.120427718 & 0.4910 & 0.1272873 & 1.056960156 & 7.09E+10 \\ 
+        0.15 & 0.122173048 & 0.4910 & 0.1272873 & 1.041860725 & 6.99E+10 \\ 
+        0.2 & 0.16231562 & 0.4910 & 0.1697164 & 1.045594993 & 7.02E+10 \\ 
+        0.2 & 0.16406095 & 0.4910 & 0.1697164 & 1.034471642 & 6.94E+10 \\ 
+        0.2 & 0.16406095 & 0.4910 & 0.1697164 & 1.034471642 & 6.94E+10 \\ 
+        0.25 & 0.200712864 & 0.4910 & 0.2121455 & 1.056960156 & 7.09E+10 \\ 
+        0.25 & 0.200712864 & 0.4910 & 0.2121455 & 1.056960156 & 7.09E+10 \\ 
+        0.25 & 0.202458193 & 0.4910 & 0.2121455 & 1.04784843 & 7.03E+10 \\ 
+        0.3 & 0.246091425 & 0.4910 & 0.2545746 & 1.034471642 & 6.94E+10 \\ 
+        0.3 & 0.244346095 & 0.4910 & 0.2545746 & 1.041860725 & 6.99E+10 \\ 
+        0.3 & 0.244346095 & 0.4910 & 0.2545746 & 1.041860725 & 6.99E+10 \\ 
+        0.35 & 0.277507351 & 0.4910 & 0.2970037 & 1.070255252 & 7.18E+10 \\ 
+        0.35 & 0.277507351 & 0.4910 & 0.2970037 & 1.070255252 & 7.18E+10 \\ 
+        0.35 & 0.277507351 & 0.4910 & 0.2970037 & 1.070255252 & 7.18E+10 \\ 
+        0.4 & 0.32637657 & 0.4910 & 0.3394328 & 1.040003576 & 6.98E+10 \\ 
+        0.4 & 0.324631241 & 0.4910 & 0.3394328 & 1.045594993 & 7.02E+10 \\ 
+        0.4 & 0.32637657 & 0.4910 & 0.3394328 & 1.040003576 & 6.98E+10 \\ 
+        0.1 & 0.155334303 & 0.9950 & 0.0848582 & 0.546294013 & 7.44E+10 \\ 
+        0.1 & 0.155334303 & 0.9950 & 0.0848582 & 0.546294013 & 7.44E+10 \\ 
+        0.1 & 0.160570291 & 0.9950 & 0.0848582 & 0.528480078 & 7.19E+10 \\ 
+        0.15 & 0.235619449 & 0.9950 & 0.1272873 & 0.54022408 & 7.35E+10 \\ 
+        0.15 & 0.232128791 & 0.9950 & 0.1272873 & 0.54834775 & 7.46E+10 \\ 
+        0.15 & 0.237364778 & 0.9950 & 0.1272873 & 0.536251844 & 7.30E+10 \\ 
+        0.2 & 0.315904595 & 0.9950 & 0.1697164 & 0.537239416 & 7.31E+10 \\ 
+        0.2 & 0.310668607 & 0.9950 & 0.1697164 & 0.546294013 & 7.44E+10 \\ 
+        0.2 & 0.308923278 & 0.9950 & 0.1697164 & 0.54938042 & 7.48E+10 \\ 
+        0.25 & 0.397935069 & 0.9950 & 0.2121455 & 0.533115868 & 7.26E+10 \\ 
+        0.25 & 0.397935069 & 0.9950 & 0.2121455 & 0.533115868 & 7.26E+10 \\ 
+        0.25 & 0.394444411 & 0.9950 & 0.2121455 & 0.537833708 & 7.32E+10 \\ 
+        0.3 & 0.472984227 & 0.9950 & 0.2545746 & 0.538230633 & 7.33E+10 \\ 
+        0.3 & 0.46774824 & 0.9950 & 0.2545746 & 0.544255603 & 7.41E+10 \\ 
+        0.3 & 0.472984227 & 0.9950 & 0.2545746 & 0.538230633 & 7.33E+10 \\ 
+        0.35 & 0.544542727 & 0.9950 & 0.2970037 & 0.545418542 & 7.42E+10 \\ 
+        0.35 & 0.544542727 & 0.9950 & 0.2970037 & 0.545418542 & 7.42E+10 \\ 
+        0.35 & 0.548033385 & 0.9950 & 0.2970037 & 0.541944539 & 7.38E+10 \\ 
+        0.4 & 0.63006386 & 0.9950 & 0.3394328 & 0.538727614 & 7.33E+10 \\ 
+        0.4 & 0.621337214 & 0.9950 & 0.3394328 & 0.546294013 & 7.44E+10 \\ 
+        0.4 & 0.624827872 & 0.9950 & 0.3394328 & 0.543242091 & 7.39E+10 \\ \hline
+    \end{tabular}
+\caption{Static measurements of torque and angular deflection.}
+\label{tab:static_results}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{lllllll}
+    \hline
+        Mass (kg)& w & $\omega^2$ (rads/s)& $t_0$ (s) & Amplitude (V) & c (Nm/rad) & G (Pa) \\ \hline
+        1.665 & 0.32646 & 92.60614223 & 23.6 & 0.418 & 1.23246852 & 7.91E+10 \\ 
+        1.665 & 0.32669 & 92.47579288 & 22.6 & 0.488 & 1.230733738 & 7.90E+10 \\ 
+        1.665 & 0.32662 & 92.51543527 & 23.8 & 0.473 & 1.231261327 & 7.90E+10 \\ 
+        1.665 & 0.32655 & 92.55510316 & 25.4 & 0.462 & 1.231789256 & 7.90E+10 \\ 
+        1.665 & 0.32672 & 92.45881108 & 22.5 & 0.504 & 1.230507732 & 7.89E+10 \\ 
+        1.665 & 0.32652 & 92.57211149 & 21.8 & 0.44 & 1.232015615 & 7.90E+10 \\ 
+        1.665 & 0.32612 & 92.79933799 & 24.5 & 0.487 & 1.235039707 & 7.92E+10 \\ 
+        1.665 & 0.32618 & 92.76520072 & 24.7 & 0.5113 & 1.234585384 & 7.92E+10 \\ 
+        1.665 & 0.32636 & 92.66290184 & 21.33 & 0.484 & 1.233223917 & 7.91E+10 \\ 
+        1.665 & 0.32626 & 92.71971365 & 21.8 & 0.45 & 1.233980009 & 7.91E+10 \\ \hline
+    \end{tabular}
+\caption{Dynamic method measurements for torsional oscillations.}
+\label{tab:dynamic_results}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{cc}\toprule
+Static rod radius ($a$) & \SI{0.0015 \pm 0.0001}{\meter} \\
+Static rod half length ($l/2$) & \SI{0.4910 \pm 0.00005}{\meter} \\
+Static rod full length ($l$) & \SI{0.9950 \pm 0.00005}{\meter}  \\
+Drum radius ($d$) & \SI{0.087 \pm 0.0005}{\meter}  \\
+Dynamic rod radius ($a$) & \SI{0.00148 \pm 0.00004}{\meter}\\
+Wood block radius ($R$) & \SI{0.126 \pm 0.0005}{\meter} \\
+Wood block mass ($M$) & \SI{1.665}{\kilo\gram} \\
+Dynamic rod full length ($l$)& \SI{0.477 \pm 0.0005}{\meter}  \\
+\bottomrule
+\end{tabular}
+\caption{Mean dimensions of the rods, wood block and other apparatus.}
+\label{tab:dimensions}
+\end{table}
+
+\clearpage
+\section{Calculations}
+
+\paragraph{Data and assumptions.}
+The following instrument uncertainties and mean dimensions were used (values taken from Table~\ref{tab:dimensions}):
+\[
+\begin{aligned}
+&a_{\mathrm{static}} = (1.500\pm0.100)\times10^{-3}\ \mathrm{m},\quad
+\Delta a_{\mathrm{static}} = 1.00\times10^{-4}\ \mathrm{m},\\
+&a_{\mathrm{dyn}} = (1.48\pm0.04)\times10^{-3}\ \mathrm{m},\quad
+\Delta a_{\mathrm{dyn}} = 4.0\times10^{-5}\ \mathrm{m},\\
+&d = (8.70\pm0.05)\times10^{-2}\ \mathrm{m},\quad \Delta d = 5.0\times10^{-4}\ \mathrm{m},\\ \\
+&\Delta M = 5.0\times10^{-4}\ \mathrm{kg},\quad
+\Delta\theta = 0.05^\circ = 8.726646\times10^{-4}\ \mathrm{rad},\\ \\
+&l_{\text{short}} = 0.4910\pm5\times10^{-5}\ \mathrm{m},\qquad
+l_{\text{long}}  = 0.9950\pm5\times10^{-5}\ \mathrm{m},\\
+&l_{\mathrm{dyn}} = 0.477\pm5\times10^{-4}\ \mathrm{m},\qquad g=9.8\ \mathrm{m/s^2}.
+\end{aligned}
+\]
+
+\paragraph{Static method - per-run torsion constant and uncertainty.}
+Following from equation~\ref{eq:static_c}, each static run yields;
+\[
+c_i=\frac{T_i}{\theta_i},
+\]
+with fractional uncertainty
+\[
+\frac{\Delta c_i}{c_i}
+= \sqrt{\Big(\frac{\Delta T_i}{T_i}\Big)^2 + \Big(\frac{\Delta\theta}{\theta_i}\Big)^2},
+\quad
+\frac{\Delta T_i}{T_i}=\sqrt{\Big(\frac{\Delta M}{M_i}\Big)^2+\Big(\frac{\Delta d}{d}\Big)^2}.
+\]
+The per-run values \(c_i\) (computed from the data in Table~\ref{tab:static_results}) were combined using a weighted mean with weights \(w_i = 1/(\Delta c_i)^2\):
+\[
+\bar{c}_{\mathrm{w}} = \frac{\sum_i w_i c_i}{\sum_i w_i},\qquad
+\Delta\bar{c}_{\mathrm{w}} = \sqrt{\frac{1}{\sum_i w_i}}.
+\]
+
+Applying this procedure to the two static geometries gives:
+\[
+\begin{aligned}
+c_{\text{short}} &= 1.049 \pm 0.006\ \mathrm{N\,m\,rad^{-1}}\qquad (l=0.4910\ \mathrm{m}),\\[4pt]
+c_{\text{long}}  &= 0.541 \pm 0.006\ \mathrm{N\,m\,rad^{-1}}\qquad (l=0.9950\ \mathrm{m}).
+\end{aligned}
+\]
+
+\paragraph{Propagation to the shear modulus \(G\).}
+Using
+\[
+G=\frac{2 l c}{\pi a^4},
+\]
+and first-order propagation for multiplicative factors,
+\[
+\frac{\Delta G}{G} = \frac{\Delta l}{l} + \frac{\Delta c}{c} + 4\frac{\Delta a}{a},
+\]
+we obtain:
+\[
+\boxed{G_{\text{short}} = (7.1 \pm 0.3)\times10^{10}\ \mathrm{Pa}},\\
+\]
+\[
+\boxed{G_{\text{long}}  = (7.4 \pm 0.3)\times10^{10}\ \mathrm{Pa}}.
+\]
+
+\paragraph{Dynamic method (calculated from \(I\) and \(\omega\)).}
+From torsional oscillations the torsion constant is
+\[
+c = I\omega^2,
+\]
+where for a solid cylinder (wooden block) of mass \(M\) and radius \(R\)
+\[
+I = \tfrac{1}{2} M R^2.
+\]
+
+Using the mean values in Table~\ref{tab:dynamic_results}:
+\[
+M = 1.665\ \mathrm{kg},\qquad R = 0.126\pm0.0005\ \mathrm{m},
+\]
+the moment of inertia is
+\[
+I = \tfrac{1}{2}MR^2 = \tfrac{1}{2}\times 1.665\times (0.126)^2
+= 0.0132168\ \mathrm{kg\,m^2},
+\]
+with uncertainty found by propagation:
+\[
+\frac{\Delta I}{I} = \sqrt{\Big(\frac{\Delta M}{M}\Big)^2 + \Big(2\frac{\Delta R}{R}\Big)^2}
+\approx 0.0079455,
+\]
+so
+\[
+I = (0.0132 \pm 0.0001)\ \mathrm{kg\,m^2}.
+\]  
+
+The measured angular frequencies (from Table~\ref{tab:dynamic_results}) give
+\[
+\omega_{\text{mean}} = 9.619 \pm 0.006\ \mathrm{rad\,s^{-1}},
+\]
+where the uncertainty is the standard error of the mean of the repeated \(\omega\) determinations.
+
+The torsion constant is therefore
+\[
+c = I\omega^2 = (0.0132)(9.619)^2 = 1.22133\ \mathrm{N\,m\,rad^{-1}}.
+\]
+Propagating uncertainties (since \(c\propto I\omega^2\)):
+\[
+\frac{\Delta c}{c} = \sqrt{\left(\frac{\Delta I}{I}\right)^2 + \left(2\frac{\Delta\omega}{\omega}\right)^2},
+\]
+which gives
+\[
+c = 1.221 \pm 0.009\ \mathrm{N\,m\,rad^{-1}}.
+\]
+
+Converting to the shear modulus using
+\[
+G=\frac{2 l c}{\pi a^4},
+\]
+and using the dynamic geometry
+\[
+l_{\mathrm{dyn}} = 0.477\pm 0.0005\ \mathrm{m},\qquad
+a_{\mathrm{dyn}} = (1.48\pm0.04)\times10^{-3}\ \mathrm{m},
+\]
+we obtain
+\[
+G = \frac{2(0.477)(1.221)}{\pi(1.48\times10^{-3})^4}
+\approx 7.728\times10^{10}\ \mathrm{Pa}.
+\]
+Propagating uencertainties (first-order),
+\[
+\frac{\Delta G}{G} = \frac{\Delta l}{l} + \frac{\Delta c}{c} + 4\frac{\Delta a}{a},
+\]
+yields
+\[
+G = \left(7.9 \pm 0.9\right)\times10^{10}\ \mathrm{Pa},
+\]
+with overall fractional uncertainty \(\approx 12.2\%\). This is largely due to the 4 term in front of the cross sectional areas uncertainty.
+
+\newpage
+\section{Discussion}
+
+The experimental results from the static and dynamic methods provide a coherent picture of the torsional behaviour of the steel rod. The measured torsion constants for the two static configurations, obtained from linear fits of applied torque versus angular displacement, were 
+\[
+c_{\text{short}} = 1.049 \pm 0.006\ \mathrm{N\,m\,rad^{-1}}, \quad l_{\text{short}} = 0.4910\ \mathrm{m},
+\]
+\[
+c_{\text{long}} = 0.541 \pm 0.006\ \mathrm{N\,m\,rad^{-1}}, \quad l_{\text{long}} = 0.9950\ \mathrm{m}.
+\] 
+The dynamic measurement on a separate rod yielded 
+\[
+c_{\text{dyn}} = 1.221 \pm 0.009\ \mathrm{N\,m\,rad^{-1}},
+\] 
+from \(I \omega^2\) with \(I = \tfrac{1}{2} M R^2 = 0.0132 \pm 0.0001\ \mathrm{kg\,m^2}\) and \(\omega_{\mathrm{mean}} = 9.619 \pm 0.001\ \mathrm{rad\,s^{-1}}\).
+
+Using these torsion constants in Equation~\ref{eq:modulus}, the corresponding shear moduli are 
+\[
+G_{\text{short}} = (7.1 \pm 0.3) \times 10^{10}\ \mathrm{Pa}, \quad 
+G_{\text{long}} = (7.4 \pm 0.3) \times 10^{10}\ \mathrm{Pa}, \quad 
+G_{\text{dyn}} = (7.9 \pm 0.9) \times 10^{10}\ \mathrm{Pa}.
+\] 
+For reference, low-carbon/mild steels typically have \(G_{\mathrm{ref}} \approx 7.3-7.5 \times 10^{10}\ \mathrm{Pa}\) \cite{makeitfromA36,duan2023texture}. 
+
+A simple consistency check exploits the predicted inverse proportionality \(c \propto 1/l\). The measured ratio 
+\[
+\frac{c_{\text{short}}}{c_{\text{long}}} \approx 1.939
+\] 
+compares reasonably with the theoretical expectation 
+\[
+\frac{l_{\text{long}}}{l_{\text{short}}} \approx 2.029,
+\] 
+differing by \( \sim 4.6\% \), within combined experimental uncertainties, mainly from the rod radius and angular deflection measurements. Converting shear moduli to percentage deviations from \(G_{\mathrm{ref}} = 7.4 \times 10^{10}\ \mathrm{Pa}\) gives 
+\[
+(G_{\text{short}} - G_{\mathrm{ref}})/G_{\mathrm{ref}} \approx -4.1\%, \quad
+(G_{\text{long}} - G_{\mathrm{ref}})/G_{\mathrm{ref}} \approx 0\%, \quad
+(G_{\text{dyn}} - G_{\mathrm{ref}})/G_{\mathrm{ref}} \approx 6.8\%.
+\] 
+The long static result lies closest to the reference value and all values are within its uncertainty when error is taken into account, however the dynamic measurement clearly lies quite far outside the expected results.
+
+The dynamic measurement was performed on a separate rod, and its higher shear modulus \(G_{\text{dyn}} \approx 7.9 \times 10^{10}\ \mathrm{Pa}\) is significantly above the static rod values (\(7.1-7.4 \times 10^{10}\ \mathrm{Pa}\)). This difference strongly indicates that the rods could be materially different. The static rod is consistent with low-carbon or mild steels (e.g., A36, 1010) or annealed austenitic stainless steels, while the dynamic rod’s higher modulus matches ferritic or martensitic steels, or quenched-and-tempered alloy steels, which are stiffer and have higher shear moduli (\(78-82\ \mathrm{GPa}\)). Differences in microstructure (BCC/BCT vs FCC) and heat treatment likely explain the observed modulus difference but it could be a difference in composition.
+
+The small discrepancy in the short static measurement may be explained by a modest length measurement error. Calculating the effective length that would yield the reference modulus gives 
+\[
+l_{\text{eff}} = \frac{G_{\mathrm{ref}} \pi a^4}{2 c_{\text{short}}} \approx 0.5245\ \mathrm{m},
+\] 
+which differs from the measured \(l_{\text{short}} = 0.4910\ \mathrm{m}\) by \(\sim 6.9\%\). While slightly larger than typical measurement uncertainty, this difference is plausible for minor systematic errors. 
+
+The dominant source of uncertainty arises from the rod radius \(a\), as \(G \propto a^{-4}\). Other contributions include length \(l\), torsion constant \(c\), drum radius \(d\), mass \(M\), and approximating the wooden block as a perfect cylinder. Dynamic measurements, being frequency-based, are less sensitive to absolute twist offsets but remain sensitive to errors in \(I\) or \(a\). 
+
+Friction and anelastic effects introduce small systematic shifts. In the static method, clamp friction within the chuck and misalignment can reduce measured angular displacement. In the dynamic method, internal friction and clamp friction can cause frequency-dependent stiffening. 
+
+Torsional oscillations of the rod were observed to be lightly damped, with a mean decay time 
+\(\bar{t}_0 \approx 23.28\ \mathrm{s}\), calculated from the exponential decay of the oscillation amplitude over multiple runs. 
+The dynamics of a damped torsional oscillator can be described by
+\[
+I \ddot{\theta} + b \dot{\theta} + c \theta = 0,
+\]
+where \(I\) is the moment of inertia, \(b\) is the rotational damping coefficient, and \(c\) is the torsion constant.  
+
+For a lightly damped system, the amplitude decays exponentially with a characteristic time
+\[
+t_0 = \frac{2I}{b}.
+\] 
+Rearranging allows calculation of the damping coefficient from the measured decay time:
+\[
+b = \frac{2I}{t_0} \approx 1.13 \times 10^{-3}\ \mathrm{kg\,m^2\,s^{-1}}.
+\] 
+
+The dimensionless damping ratio is
+\[
+\zeta = \frac{\gamma}{\omega} = \frac{1/t_0}{\omega} \approx 4.46 \times 10^{-3},
+\]
+and the quality factor is
+\[
+Q \approx \frac{1}{2\zeta} \approx 112.
+\] 
+
+To check whether the damping depends on oscillation amplitude, the normalized peak amplitudes were plotted against the measured decay times \(t_0\) (Figure~\ref{fig:damping_vs_amplitude}). The calculated correlation coefficient between normalized amplitude and \(t_0\) is \(r = 0.06\), indicating essentially no correlation. This confirms that the damping is independent of oscillation amplitude, and that the observed decay times reflect intrinsic mechanical properties rather than amplitude-dependent effects.  
+
+These results confirm that the torsional system is very lightly damped: the amplitude decays slowly compared to the oscillation period, and the oscillation frequency is minimally perturbed from the undamped natural frequency \(\omega_0 = \sqrt{c/I} \approx 9.618 \mathrm{rad s^{-1}}\). Consequently, the simple harmonic approximation used to extract the torsion constant \(c\) and shear modulus \(G\) is well justified, and the high quality factor indicates minimal energy loss due to friction or internal damping, ensuring reliable dynamic measurements.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Normalised Amplitude.png}
+    \caption{Graph of spread of damping time vs normalised amplitudes to be within 0-1.}
+    \label{fig:damping_vs_amplitude}
+\end{figure}
+
+Operational recommendations include: improving radius measurement accuracy, reducing clamp friction, more precise determination of cylinder inertia, and checking amplitude-dependent damping to detect any non-linear effects.  Possibly utilising a cylinder with a lower radius and inertia to reduce vibrations and therefore reduce damping induced errors.
+
+In conclusion, the two static measurements performed on the same rod produced consistent torsion constants and shear moduli, which agree closely with literature values for low-carbon or mild steel (\(G_{\text{static}} \approx 7.25 \pm 0.45\times 10^{10}\ \mathrm{Pa}\)). The single dynamic measurement, performed on a separate rod, yielded a higher modulus (\(G_{\text{dyn}} \approx 7.9 \pm 0.9 \times 10^{10}\ \mathrm{Pa}\)). While this value remains physically reasonable, it differs from the static rod results, suggesting the dynamic rod may be a different, stiffer type of steel, though this cannot be stated with certainty. The measured low damping in the dynamic system validates the use of the harmonic approximation, and improvements in measurement precision—particularly in rod radius and clamp alignment—would further reduce uncertainties and residual discrepancies.
+
+
+\section{Bibliography}
+\printbibliography[heading=none]
+
+\end{document}
